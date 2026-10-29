@@ -6,6 +6,23 @@ SuperMimic-inspired differentiable world-model auxiliary updates for retraining 
 
 本项目基于 [Learning Vision-Driven Reactive Soccer Skills for Humanoid Robots](https://arxiv.org/abs/2511.03996) 的公开代码，在原有 PPO/AMP 中加入动力学预测、短时可微 rollout 和受 KL 约束的辅助策略更新。真实采样仍来自 Isaac Gym，世界模型不替代物理仿真；策略和判别器从随机初始化开始训练，未加载作者策略进行微调。
 
+## 动作对比演示
+
+![作者与自训19886轮模型的完整动作对比录屏，自动循环播放](docs/assets/policy-comparison.gif)
+
+**蓝色透明：作者发布模型；金色实体：自训19886轮模型。** 动图保留约95秒完整录屏时长，自动循环播放；展开下方播放器可暂停或拖动进度。GitHub启用“减少动画”时，自动播放会遵循访客设置。
+
+<details>
+<summary>完整视频播放器与原始录屏下载</summary>
+
+https://github.com/user-attachments/assets/bc0139b0-77c8-46c5-958e-a5e625d141f1
+
+[下载原始分辨率录屏（约44 MB）](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.1.0/soccer-policy-comparison-original.mp4)
+
+</details>
+
+录屏展示不同球速和固定试次下的动作，两策略独立仿真后叠加。大样本进球率见下方统一评估结果。
+
 **原论文报告：8 张 NVIDIA V100，训练约 1 天。本项目实测：1 张 RTX 4070 12GB，累计纯训练约 24 小时，得到 19886 轮模型。**
 
 | 配置 | 原论文报告 | 本项目选中保存点 |

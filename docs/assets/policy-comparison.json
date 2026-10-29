@@ -1,0 +1,26 @@
+{
+  "source_filename": "Screencast from 2026-10-29 14-38-29.mp4",
+  "source_duration_seconds": 95.2785,
+  "source_sha256": "3b067003bdd5f1ce305ade5fbfd38b6b4c25cbc21e6aaef0b4e4d9139da1b08d",
+  "original_download_url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.1.0/soccer-policy-comparison-original.mp4",
+  "gif": {
+    "path": "docs/assets/policy-comparison.gif",
+    "sha256": "4707522320640010ce1b89029fe7dffcf385b451315c52fcbedf83da04d878f8",
+    "bytes": 7508803,
+    "frames": 572,
+    "duration_seconds": 95.34,
+    "loop": 0,
+    "fps": 6,
+    "width": 640
+  },
+  "player_video": {
+    "url": "https://github.com/user-attachments/assets/bc0139b0-77c8-46c5-958e-a5e625d141f1",
+    "sha256": "88d7bedd32e7843d4f6bb2eebfcfd21534b1a66e70f511dc27842fe11488461b",
+    "bytes": 4867129,
+    "duration_seconds": 95.3,
+    "width": 1536,
+    "fps": 20,
+    "codec": "H.264 / yuv420p"
+  },
+  "processing": "Full recording duration retained. Browser top bar cropped by 92 pixels; resized and frame-rate reduced. Original release asset byte-identical to supplied file."
+}
