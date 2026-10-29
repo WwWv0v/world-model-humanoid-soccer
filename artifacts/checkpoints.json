@@ -1,0 +1,33 @@
+{
+  "version": "0.1.0",
+  "repository": "WwWv0v/world-model-humanoid-soccer",
+  "archive": {
+    "name": "checkpoints-v0.1.0.tar.gz",
+    "url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.1.0/checkpoints-v0.1.0.tar.gz",
+    "sha256": "97054b736b5de37e24b1393460caee60d7c2ac1a5ae9f5583e70c5d8eea60d06",
+    "bytes": 181597625
+  },
+  "transformation": "Only historical configuration path strings were made relative. All tensors, optimizer states, replay tensors and RNG tensors verified unchanged. File SHA256 differs from source; see mappings.",
+  "models": [
+    {
+      "id": "ours_17400",
+      "global_update": 17400,
+      "path": "checkpoints/ours_17400.pth",
+      "sha256": "c42978d7164ee685c8274c41936f4275289e2210d915d4440f6a74feb986d997",
+      "source_checkpoint_sha256": "5a0d00cd4546c3d34ef6abe5998f23734d606213bf35f5e431da091d5bfda5e8",
+      "tensor_payload_sha256": "19e869dc0e5cacf644f49bf802ef5dbca18b6a6142679de80b80da9bd6e4b9ae",
+      "all_tensors_identical_to_source": true,
+      "bytes": 99852178
+    },
+    {
+      "id": "ours_19886",
+      "global_update": 19886,
+      "path": "checkpoints/ours_19886.pth",
+      "sha256": "b68989150a579f9c73313ecec766401e79ad45bceac8a926f77872d26146dfd7",
+      "source_checkpoint_sha256": "5e6b1d2ec600f43ad2a3ae6d1fbd7c2edab6f222032267d1456b89322e45f022",
+      "tensor_payload_sha256": "a987df02fa9a1fb343e9a445ad8bb54a5d536199ac266c9f19fddcd7a1dd00f4",
+      "all_tensors_identical_to_source": true,
+      "bytes": 99852178
+    }
+  ]
+}

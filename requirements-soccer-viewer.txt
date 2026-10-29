@@ -1,0 +1,6 @@
+# Python 3.11; visualization only, separate from the legacy Isaac Gym runtime.
+numpy==2.4.6
+trimesh==4.12.2
+viser==1.1.0
+yourdfpy==0.0.60
+lxml==6.1.3

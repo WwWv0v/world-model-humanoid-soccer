@@ -1,0 +1,10 @@
+{
+  "group": "world_model",
+  "iteration": 6686,
+  "physical_transitions": 657260544,
+  "elapsed_seconds": 29012.468114176983,
+  "cumulative_iteration": 19886,
+  "cumulative_training_seconds": 86402.06148464997,
+  "cumulative_physical_transitions": 1954873344,
+  "timing_scope": "Cumulative training-segment timer including updates/checkpoint overhead; independent evaluation, initialization/warmup, debugging, pauses and other experiments excluded."
+}

@@ -1,0 +1,239 @@
+{
+  "status": "complete",
+  "checkpoint": "outputs/soccer_author_resume_13200_20261029/model_006686.pth",
+  "checkpoint_sha256": "5e6b1d2ec600f43ad2a3ae6d1fbd7c2edab6f222032267d1456b89322e45f022",
+  "checkpoint_training": {
+    "group": "world_model",
+    "iteration": 6686,
+    "physical_transitions": 657260544,
+    "elapsed_seconds": 29012.468114176983,
+    "configuration": {
+      "version": 1,
+      "seed": 42,
+      "evaluation_seed": 20261027,
+      "num_envs": 4096,
+      "updates": 986800,
+      "save_interval": 200,
+      "evaluation_envs": 256,
+      "trials_per_speed": 256,
+      "speeds_m_s": [
+        0.0,
+        0.3,
+        0.5
+      ],
+      "robot_xy": [
+        0.0,
+        0.0
+      ],
+      "robot_yaw_rad": 0.0,
+      "ball_xy": [
+        3.0,
+        -1.5
+      ],
+      "rolling_direction_xy": [
+        0.0,
+        1.0
+      ],
+      "episode_seconds": 60.0,
+      "kick_horizontal_impulse_ns": 0.005,
+      "kick_foot_distance_m": 0.3,
+      "max_training_seconds": 29010.417288958008,
+      "baseline_min_static_goal_rate": 0.5,
+      "baseline_max_fall_rate": 0.1,
+      "world_model": {
+        "hidden": 256,
+        "replay_capacity": 32768,
+        "start_capacity": 2048,
+        "starts_per_step": 8,
+        "batch_size": 128,
+        "updates_per_iteration": 4,
+        "learning_rate": 0.0003,
+        "warmup_iterations": 50,
+        "minimum_holdout": 256,
+        "horizon": 4,
+        "policy_batch": 32,
+        "policy_learning_rate": 0.0001,
+        "max_auxiliary_kl": 0.002,
+        "anchor_coefficient": 1.0
+      },
+      "initialization": "scratch",
+      "training_scenario": "author_full",
+      "rolling_velocity_control": "free_motion",
+      "evaluation_physics": "published_randomization",
+      "author_benchmark": {
+        "alignment_report": "outputs/author_public_conditions/report.json",
+        "required_confirmations": 2,
+        "final_trials_per_speed": 8192,
+        "comparison_scope": "published_conditions_reconstruction",
+        "verify_memory_roundtrip": true,
+        "release_training_buffers_for_evaluation": true,
+        "offload_amp_replay": false
+      },
+      "purpose": "author_target_continuation_from_13200_retained_amp_replay",
+      "continuation": {
+        "checkpoint": "outputs/soccer_author_resume_11000_20261028/model_002200.pth",
+        "checkpoint_sha256": "6a0ca038692a692486c35c7512c6abe4087c216e051a8b2492bd9bc8cfe4e6c6",
+        "source_iteration": 13200,
+        "warmup_control_steps": 256,
+        "in_process_warmup": true,
+        "report_global_steps": true,
+        "original_total_training_budget_seconds": 86400.0,
+        "source_training_seconds": 57389.58271104199,
+        "source_physical_transitions": 1297612800
+      }
+    },
+    "cumulative_iteration": 19886,
+    "cumulative_training_seconds": 86402.06148464997,
+    "cumulative_physical_transitions": 1954873344
+  },
+  "evaluated_speeds_m_s": [
+    0.0,
+    0.3,
+    0.5
+  ],
+  "configuration": {
+    "version": 1,
+    "seed": 42,
+    "evaluation_seed": 21261027,
+    "num_envs": 4096,
+    "updates": 986800,
+    "save_interval": 200,
+    "evaluation_envs": 256,
+    "trials_per_speed": 8192,
+    "speeds_m_s": [
+      0.0,
+      0.3,
+      0.5
+    ],
+    "robot_xy": [
+      0.0,
+      0.0
+    ],
+    "robot_yaw_rad": 0.0,
+    "ball_xy": [
+      3.0,
+      -1.5
+    ],
+    "rolling_direction_xy": [
+      0.0,
+      1.0
+    ],
+    "episode_seconds": 60.0,
+    "kick_horizontal_impulse_ns": 0.005,
+    "kick_foot_distance_m": 0.3,
+    "max_training_seconds": 29010.417288958008,
+    "baseline_min_static_goal_rate": 0.5,
+    "baseline_max_fall_rate": 0.1,
+    "world_model": {
+      "hidden": 256,
+      "replay_capacity": 32768,
+      "start_capacity": 2048,
+      "starts_per_step": 8,
+      "batch_size": 128,
+      "updates_per_iteration": 4,
+      "learning_rate": 0.0003,
+      "warmup_iterations": 50,
+      "minimum_holdout": 256,
+      "horizon": 4,
+      "policy_batch": 32,
+      "policy_learning_rate": 0.0001,
+      "max_auxiliary_kl": 0.002,
+      "anchor_coefficient": 1.0
+    },
+    "initialization": "scratch",
+    "training_scenario": "author_full",
+    "rolling_velocity_control": "free_motion",
+    "evaluation_physics": "published_randomization",
+    "author_benchmark": {
+      "alignment_report": "outputs/author_public_conditions/report.json",
+      "required_confirmations": 2,
+      "final_trials_per_speed": 8192,
+      "comparison_scope": "published_conditions_reconstruction",
+      "verify_memory_roundtrip": true,
+      "release_training_buffers_for_evaluation": true,
+      "offload_amp_replay": false
+    },
+    "purpose": "author_target_continuation_from_13200_retained_amp_replay",
+    "continuation": {
+      "checkpoint": "outputs/soccer_author_resume_11000_20261028/model_002200.pth",
+      "checkpoint_sha256": "6a0ca038692a692486c35c7512c6abe4087c216e051a8b2492bd9bc8cfe4e6c6",
+      "source_iteration": 13200,
+      "warmup_control_steps": 256,
+      "in_process_warmup": true,
+      "report_global_steps": true,
+      "original_total_training_budget_seconds": 86400.0,
+      "source_training_seconds": 57389.58271104199,
+      "source_physical_transitions": 1297612800
+    }
+  },
+  "summary": [
+    {
+      "speed_m_s": 0.0,
+      "trials": 8192,
+      "kick_count": 8192,
+      "kick_rate": 1.0,
+      "goal_count": 7028,
+      "goal_rate": 0.85791015625,
+      "goal_ci95": [
+        0.8501817240882353,
+        0.8653030774984191
+      ],
+      "kick_ci95": [
+        0.9995312917117791,
+        1.0
+      ],
+      "fall_rate": 0.00732421875,
+      "timeout_rate": 0.0,
+      "mean_kick_time_s": 2.6106971977860667,
+      "kick_time_count": 8192,
+      "goal_cross_rate": 0.8612060546875
+    },
+    {
+      "speed_m_s": 0.3,
+      "trials": 8192,
+      "kick_count": 8192,
+      "kick_rate": 1.0,
+      "goal_count": 6809,
+      "goal_rate": 0.8311767578125,
+      "goal_ci95": [
+        0.8229101726932861,
+        0.8391328923492081
+      ],
+      "kick_ci95": [
+        0.9995312917117791,
+        1.0
+      ],
+      "fall_rate": 0.0087890625,
+      "timeout_rate": 0.0,
+      "mean_kick_time_s": 2.498152034881059,
+      "kick_time_count": 8192,
+      "goal_cross_rate": 0.833740234375
+    },
+    {
+      "speed_m_s": 0.5,
+      "trials": 8192,
+      "kick_count": 8192,
+      "kick_rate": 1.0,
+      "goal_count": 5460,
+      "goal_rate": 0.66650390625,
+      "goal_ci95": [
+        0.6562185678570802,
+        0.6766331611211587
+      ],
+      "kick_ci95": [
+        0.9995312917117791,
+        1.0
+      ],
+      "fall_rate": 0.0081787109375,
+      "timeout_rate": 0.0,
+      "mean_kick_time_s": 2.5720014008838916,
+      "kick_time_count": 8192,
+      "goal_cross_rate": 0.66748046875
+    }
+  ],
+  "protocol": "local rolling-v1; not an exact reproduction of the unpublished author evaluator",
+  "kick_definition": "ball horizontal contact impulse >= configured threshold while foot is nearby; contact proxy",
+  "goal_definition": "upstream success: goal region occupied for 50 control steps",
+  "kick_time_definition": "mean over trials with a detected kick; failures are excluded and counted separately",
+  "isolated_process_per_speed": true
+}

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+task_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$task_root"
+if [[ -n "${SOCCER_PYTHON:-}" ]]; then
+  task_python="$SOCCER_PYTHON"
+elif [[ -x "$task_root/.venv-soccer/bin/python" ]]; then
+  task_python="$task_root/.venv-soccer/bin/python"
+elif [[ -n "${CONDA_PREFIX:-}" && -x "$CONDA_PREFIX/bin/python" ]]; then
+  task_python="$CONDA_PREFIX/bin/python"
+else
+  task_python="$(command -v python3)"
+fi
+task_python="$(readlink -f -- "$task_python")"
+task_prefix="$(dirname -- "$(dirname -- "$task_python")")"
+export PATH="$task_prefix/bin:$PATH"
+export LD_LIBRARY_PATH="$task_prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export CPATH="$task_prefix/include${CPATH:+:$CPATH}"
+export PYTHONNOUSERSITE=1
+export MAX_JOBS="${MAX_JOBS:-2}"
+exec "$task_python" -m scripts.soccer_small.cli "$@"

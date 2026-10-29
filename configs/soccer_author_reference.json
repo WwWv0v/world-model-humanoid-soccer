@@ -1,0 +1,87 @@
+{
+  "source": "https://datadryad.org/dataset/doi:10.5061/dryad.jwstqjqps",
+  "file": "7c_rolling_sim.npy",
+  "sha256": "3c9af20ad28a19367a18756ea2ccf3b31aade2d985c0cfcea8f2576054caf884",
+  "figure": "7C",
+  "trials_per_speed": 8192,
+  "protocol": "Author constant-speed rolling-ball evaluation; full evaluator and event definitions were not released. External reference only.",
+  "summary": [
+    {
+      "speed_m_s": 0.0,
+      "kick_rate": 0.9970703125,
+      "goal_rate": 0.9354248046875,
+      "mean_kick_time_s": 2.687541625857003,
+      "kick_time_count": 8168
+    },
+    {
+      "speed_m_s": 0.1,
+      "kick_rate": 0.9989013671875,
+      "goal_rate": 0.8839111328125,
+      "mean_kick_time_s": 2.5778736404741536,
+      "kick_time_count": 8183
+    },
+    {
+      "speed_m_s": 0.2,
+      "kick_rate": 0.997802734375,
+      "goal_rate": 0.81005859375,
+      "mean_kick_time_s": 2.507646195253242,
+      "kick_time_count": 8174
+    },
+    {
+      "speed_m_s": 0.3,
+      "kick_rate": 0.9971923828125,
+      "goal_rate": 0.7720947265625,
+      "mean_kick_time_s": 2.4994050679397724,
+      "kick_time_count": 8169
+    },
+    {
+      "speed_m_s": 0.4,
+      "kick_rate": 0.9986572265625,
+      "goal_rate": 0.66259765625,
+      "mean_kick_time_s": 2.6004253758709206,
+      "kick_time_count": 8181
+    },
+    {
+      "speed_m_s": 0.5,
+      "kick_rate": 0.9974365234375,
+      "goal_rate": 0.5059814453125,
+      "mean_kick_time_s": 3.0121184677518054,
+      "kick_time_count": 8171
+    },
+    {
+      "speed_m_s": 0.6,
+      "kick_rate": 0.9970703125,
+      "goal_rate": 0.444091796875,
+      "mean_kick_time_s": 3.9073383937316355,
+      "kick_time_count": 8168
+    },
+    {
+      "speed_m_s": 0.7,
+      "kick_rate": 0.9959716796875,
+      "goal_rate": 0.4500732421875,
+      "mean_kick_time_s": 5.005836499571026,
+      "kick_time_count": 8159
+    },
+    {
+      "speed_m_s": 0.8,
+      "kick_rate": 0.99169921875,
+      "goal_rate": 0.3924560546875,
+      "mean_kick_time_s": 5.801046282619399,
+      "kick_time_count": 8124
+    },
+    {
+      "speed_m_s": 0.9,
+      "kick_rate": 0.9678955078125,
+      "goal_rate": 0.2451171875,
+      "mean_kick_time_s": 6.1790339260940845,
+      "kick_time_count": 7929
+    },
+    {
+      "speed_m_s": 1.0,
+      "kick_rate": 0.8487548828125,
+      "goal_rate": 0.1053466796875,
+      "mean_kick_time_s": 6.527576585646484,
+      "kick_time_count": 6953
+    }
+  ]
+}

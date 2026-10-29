@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "seed": 42,
+  "evaluation_seed": 21261027,
+  "num_envs": 4096,
+  "updates": 986800,
+  "save_interval": 200,
+  "evaluation_envs": 256,
+  "trials_per_speed": 8192,
+  "speeds_m_s": [
+    0.0,
+    0.3,
+    0.5
+  ],
+  "robot_xy": [
+    0.0,
+    0.0
+  ],
+  "robot_yaw_rad": 0.0,
+  "ball_xy": [
+    3.0,
+    -1.5
+  ],
+  "rolling_direction_xy": [
+    0.0,
+    1.0
+  ],
+  "episode_seconds": 60.0,
+  "kick_horizontal_impulse_ns": 0.005,
+  "kick_foot_distance_m": 0.3,
+  "max_training_seconds": 29010.417288958008,
+  "baseline_min_static_goal_rate": 0.5,
+  "baseline_max_fall_rate": 0.1,
+  "world_model": {
+    "hidden": 256,
+    "replay_capacity": 32768,
+    "start_capacity": 2048,
+    "starts_per_step": 8,
+    "batch_size": 128,
+    "updates_per_iteration": 4,
+    "learning_rate": 0.0003,
+    "warmup_iterations": 50,
+    "minimum_holdout": 256,
+    "horizon": 4,
+    "policy_batch": 32,
+    "policy_learning_rate": 0.0001,
+    "max_auxiliary_kl": 0.002,
+    "anchor_coefficient": 1.0
+  },
+  "initialization": "scratch",
+  "training_scenario": "author_full",
+  "rolling_velocity_control": "free_motion",
+  "evaluation_physics": "published_randomization",
+  "purpose": "matched_seed_direct_evaluation"
+}

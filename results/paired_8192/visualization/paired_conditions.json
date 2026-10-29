@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "pairs": [
+    {
+      "speed_m_s": 0.0,
+      "same_initial_state_and_observations": true,
+      "same_physical_parameters": true
+    },
+    {
+      "speed_m_s": 0.3,
+      "same_initial_state_and_observations": true,
+      "same_physical_parameters": true
+    },
+    {
+      "speed_m_s": 0.5,
+      "same_initial_state_and_observations": true,
+      "same_physical_parameters": true
+    }
+  ]
+}

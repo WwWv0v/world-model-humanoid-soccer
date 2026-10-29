@@ -1,0 +1,117 @@
+# World-Model Humanoid Soccer
+
+**借鉴 SuperMimic，在单张 RTX 4070 上从头重新训练开源 T1 人形机器人足球策略。**
+
+SuperMimic-inspired differentiable world-model auxiliary updates for retraining the open-source T1 soccer policy on one consumer GPU. An independent experiment, not an official implementation of either paper.
+
+本项目基于 [Learning Vision-Driven Reactive Soccer Skills for Humanoid Robots](https://arxiv.org/abs/2511.03996) 的公开代码，在原有 PPO/AMP 中加入动力学预测、短时可微 rollout 和受 KL 约束的辅助策略更新。真实采样仍来自 Isaac Gym，世界模型不替代物理仿真；策略和判别器从随机初始化开始训练，未加载作者策略进行微调。
+
+**原论文报告：8 张 NVIDIA V100，训练约 1 天。本项目实测：1 张 RTX 4070 12GB，累计纯训练约 24 小时，得到 19886 轮模型。**
+
+| 配置 | 原论文报告 | 本项目选中保存点 |
+|---|---|---|
+| 显卡 | 8 × NVIDIA V100 | **1 × RTX 4070 12GB** |
+| 并行训练环境 | 16384 | 4096 |
+| 更新轮数 | 20000 | 19886 |
+| 用时 | 约 1 天 | **约 1 天累计纯训练**，评估和调试另计 |
+
+原配置来自论文附录 Training details，不代表最低硬件需求。本项目计时包含世界模型、辅助更新及训练保存开销，扣除独立评估；初始化、恢复预热、排队、调试和其他实验也不计入。硬件、采样规模和计时口径不同；目前没有同机从头训练 PPO 对照，**不宣称世界模型实现 8 倍加速**。见 [方法与限制](docs/METHOD.md)。
+
+## 同 GPU、同种子、同脚本评估
+
+同一张 RTX 4070 上顺序重新评估三套模型：三档各 **8192 回合**，共 **73728 回合**。评估采用 256 个环境分批运行；4096 是训练环境数。
+
+| 模型 | 0 m/s | 0.3 m/s | 0.5 m/s | 三档平均进球率 |
+|---|---:|---:|---:|---:|
+| 作者发布模型 | **89.17%** | 64.89% | 61.56% | 71.88% |
+| 自训 17400 轮 | 79.63% | 79.63% | **75.96%** | 78.41% |
+| **自训 19886 轮** | 85.79% | **83.12%** | 66.65% | **78.52%** |
+
+19886 轮比作者发布模型平均高 **6.64 个百分点**，配对分组 bootstrap 95% 区间 **[5.60, 7.64]**。与 17400 轮只差 **0.11 个百分点**，95% 区间 **[-0.77, 0.98]**，尚不能判定二者有明确平均差异；按预先声明的平均值规则选 19886 轮展示。作者静态球更强，17400 轮的最快滚动球档更强。
+
+![三档进球率](docs/assets/goal_rates.png)
+
+作者完整评估器未公开。本仓库根据公开条件重建统一脚本，直接比较发布模型；作者分数不是论文原表数值。结论限于仿真三档射门任务，尚未证明完整足球、实机能力或世界模型的因果加速效果，且只有一个训练种子。
+
+- [完整对照报告](results/paired_8192/comparison.md)、[机器可读结果](results/paired_8192/comparison.json)、[逐回合记录](results/paired_8192/evaluations)
+- [训练时间记录](results/training_provenance.json)、[原始协议与代码哈希](results/paired_8192/plan.json)
+- [模型 manifest / SHA256](artifacts/checkpoints.json)、[v0.1.0 模型发布](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/tag/v0.1.0)
+
+## 安装
+
+验证环境：Linux、Python 3.8.20、PyTorch 2.4.1+cu118、NumPy 1.23.5、Pinocchio 2.7.0、Isaac Gym Preview 4。RTX 4070 12GB、Ryzen 5 9600X、约 48GB RAM 已完成长时间训练。RTX 50 系显卡不在这个旧版 CUDA 环境的已验证支持范围内。
+
+```bash
+git clone https://github.com/WwWv0v/world-model-humanoid-soccer.git
+cd world-model-humanoid-soccer
+```
+
+先安装 Conda，再从 [NVIDIA](https://developer.nvidia.com/isaac-gym) 获取并解压 Isaac Gym Preview 4，本仓库不重新分发 SDK。环境路径避免空格。
+
+```bash
+export ISAAC_GYM_ROOT=/absolute/path/to/isaacgym
+bash scripts/setup_soccer_env.sh cuda
+conda activate soccer_legacy_cuda
+./soccer-small prepare
+./soccer-small doctor --device cuda:0
+./soccer-small native-smoke --device cuda:0
+./soccer-small self-test
+```
+
+`prepare` 下载并校验作者原始代码与模型；`third_party/` 不入 Git。自定义环境可设置 `SOCCER_PYTHON=/absolute/path/to/env/bin/python`。编译依赖与详细步骤见 [复现说明](docs/REPRODUCE.md)。
+
+## 下载和评估
+
+```bash
+# 标准库即可运行；校验压缩包和两份模型的 SHA256。
+python3 -m scripts.release_assets
+
+# 当前 GPU 上完整重新评估三模型，生成报告与最佳自训点回放。
+# 输出目录必须是新的，GPU 不运行其他计算任务。
+python -m scripts.reproduce compare --output outputs/comparison
+
+# 或仅评估某模型的某档。
+./soccer-small eval --device cuda:0 --config configs/evaluate_8192.json \
+  --checkpoint checkpoints/ours_19886.pth --speed 0.3 \
+  --output outputs/ours_19886_v03
+```
+
+公开模型保留模型、优化器、世界模型、归一化和 RNG 状态；仅处理配置中的历史路径字符串，所有张量验证未改变。因此公开文件与原始保存点的文件哈希不同，二者映射与验证记录见 manifest。作者权重从原归档获取，不重复上传 Releases。
+
+## 从头训练
+
+```bash
+# 重新测量作者模型，再明确冻结公开条件重建协议。
+python -m scripts.reproduce align --config configs/train_4070.json
+
+./soccer-small train --group world_model --device cuda:0 \
+  --config configs/train_4070.json --output outputs/world_model
+
+# 纯 PPO 对照：独立输出目录，与世界模型组顺序运行。
+./soccer-small train --group ppo --device cuda:0 \
+  --config configs/train_4070.json --output outputs/ppo
+```
+
+默认最多纯训练 24 小时，每 200 轮监控评估 256 次/档，最终评估 8192 次/档，实际墙钟时间超过 24 小时。发布模型经历 11000、13200 轮的分段续训；一次连续的新训练不保证逐位复现相同轨迹或分数。历史配置保留审计，推荐使用 `train_4070.json`，不直接使用 `soccer_author_resume_*` 的历史路径。
+
+## 作者蓝色透明 / 自训实体可视化
+
+已包含 4070 录制的 GPU 轨迹，无需重新训练或 GPU 仿真。先运行 `prepare` 获取机器人 URDF/网格，再使用独立的 Python 3.11 环境：
+
+```bash
+conda create -n soccer_viewer python=3.11 -y
+conda activate soccer_viewer
+python -m pip install -r requirements-soccer-viewer.txt
+python -m scripts.soccer_small.overlay_viewer \
+  --recordings results/paired_8192/visualization --port 16008
+```
+
+打开 <http://127.0.0.1:16008>。作者蓝色透明，自训 19886 轮金色实体；可切换球速、前 4 个固定试次和播放速度。两策略独立仿真后叠加，不互相碰撞，不筛选成功片段。回放用于看动作，不替代大样本统计。
+
+## 来源、引用与许可
+
+- 足球项目：[Humanoid Kick](https://humanoid-kick.github.io/)、[论文](https://arxiv.org/abs/2511.03996)、[作者代码](https://doi.org/10.5281/zenodo.21620490)、[实验数据](https://doi.org/10.5061/dryad.jwstqjqps)。
+- 方法启发：[Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic)，不声称复现其完整算法。
+- 新增代码：[BSD-3-Clause](LICENSE)；第三方代码、资源与 SDK 范围见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+使用时请同时引用原足球论文，说明采用本仓库的辅助训练和公开条件重建评估；仓库引用见 [CITATION.cff](CITATION.cff)。
