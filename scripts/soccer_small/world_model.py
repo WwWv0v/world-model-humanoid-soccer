@@ -173,12 +173,36 @@ class ModelAssistant:
         stats["wm/accepted_updates"] = self.accepted_updates
         return stats
 
-    def assist(self, policy):
-        b = self.starts.sample(self.cfg["policy_batch"], self.generator)
-        verification = self.starts.sample(self.cfg["policy_batch"], self.generator)
+    def imagination_starts(self):
+        return self.starts.sample(self.cfg["policy_batch"], self.generator)
+
+    def imagined_return(self, policy, b):
         state, ctx, hist, obs = b["state"], b["context"], b["history"], b["obs"]
         queue, phase = b["queue"], b["phase"]
         previous_action = obs[:, 43:58]
+        objective = state.new_zeros(len(state))
+        alive = torch.ones_like(objective)
+        gamma = self.simulator_cfg["algorithm"]["gamma"]
+        for step in range(self.cfg["horizon"]):
+            distribution, _ = policy.act(obs, hist)
+            raw_action = distribution.loc
+            action = raw_action.clamp(-1., 1.)
+            next_state = self.model.step(state, action, ctx, self.simulator_cfg["control"]["action_scale"])
+            reward = auxiliary_reward(state, next_state, action, previous_action, self.simulator_cfg)
+            objective = objective + (gamma**step) * alive * reward
+            alive = alive * ((next_state[:, 2] > self.simulator_cfg["rewards"]["terminate_height"])
+                              & (next_state[:, 7:13].square().sum(-1) < self.simulator_cfg["rewards"]["terminate_vel"])).float().detach()
+            phase = phase + 1
+            obs, critic_obs, queue = self.sensors.next(next_state, action, ctx, queue, phase, b["base_mass"], self.generator)
+            hist = torch.cat((obs[:, None], hist[:, :-1]), 1)
+            state, previous_action = next_state, action
+        weights = state.new_tensor(self.simulator_cfg["algorithm"]["advantage_coef"])
+        objective = objective + gamma**self.cfg["horizon"] * alive * (policy.est_values(critic_obs)*weights).sum(-1)
+        return objective, {}
+
+    def assist(self, policy):
+        b = self.imagination_starts()
+        verification = self.starts.sample(self.cfg["policy_batch"], self.generator)
         parameters = list(policy.actor.parameters()) + list(policy.encoder.parameters())
         saved = [p.detach().clone() for p in parameters]
         with torch.no_grad():
@@ -189,24 +213,7 @@ class ModelAssistant:
         for p in frozen:
             p.requires_grad_(False)
         try:
-            objective = state.new_zeros(len(state))
-            alive = torch.ones_like(objective)
-            gamma = self.simulator_cfg["algorithm"]["gamma"]
-            for step in range(self.cfg["horizon"]):
-                distribution, _ = policy.act(obs, hist)
-                raw_action = distribution.loc
-                action = raw_action.clamp(-1., 1.)
-                next_state = self.model.step(state, action, ctx, self.simulator_cfg["control"]["action_scale"])
-                reward = auxiliary_reward(state, next_state, action, previous_action, self.simulator_cfg)
-                objective = objective + (gamma**step) * alive * reward
-                alive = alive * ((next_state[:, 2] > self.simulator_cfg["rewards"]["terminate_height"])
-                                  & (next_state[:, 7:13].square().sum(-1) < self.simulator_cfg["rewards"]["terminate_vel"])).float().detach()
-                phase = phase + 1
-                obs, critic_obs, queue = self.sensors.next(next_state, action, ctx, queue, phase, b["base_mass"], self.generator)
-                hist = torch.cat((obs[:, None], hist[:, :-1]), 1)
-                state, previous_action = next_state, action
-            weights = state.new_tensor(self.simulator_cfg["algorithm"]["advantage_coef"])
-            objective = objective + gamma**self.cfg["horizon"] * alive * (policy.est_values(critic_obs)*weights).sum(-1)
+            objective, diagnostics = self.imagined_return(policy, b)
             check, _ = policy.act(verification["obs"], verification["history"])
             anchor_loss = ((check.loc - anchor_mean)/anchor_std).square().mean()
             loss = -objective.mean() + self.cfg["anchor_coefficient"]*anchor_loss
@@ -231,7 +238,7 @@ class ModelAssistant:
                 with torch.no_grad():
                     for p, original in zip(parameters, saved):
                         p.copy_(original)
-            return {"wm/auxiliary_loss": loss.item(), "wm/auxiliary_grad_norm": total_norm.item(),
+            return {**diagnostics, "wm/auxiliary_loss": loss.item(), "wm/auxiliary_grad_norm": total_norm.item(),
                     "wm/auxiliary_kl": measured_kl, "wm/auxiliary_accepted": int(accepted)}
         finally:
             for p, flag in zip(frozen, previous_flags):

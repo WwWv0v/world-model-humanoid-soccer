@@ -73,7 +73,11 @@ class Experiment:
         self.assistant = None
         if group == "world_model":
             kin = Kinematics(UPSTREAM / "resources/T1.urdf", runner.env.dof_names)
-            self.assistant = ModelAssistant(config["world_model"], runner.cfg,
+            assistant_type = ModelAssistant
+            if "contact_variant" in config["world_model"]:
+                from .contact.assistant import SequenceAssistant
+                assistant_type = SequenceAssistant
+            self.assistant = assistant_type(config["world_model"], runner.cfg,
                                             Sensors(runner.cfg, kin), runner.device, config["seed"])
         self.last_stats = {}
         self.monitor = None
@@ -90,7 +94,9 @@ class Experiment:
     def prepare_training(self, obs, infos):
         if self.config.get("continuation"):
             from .continuation import warmup
-            return warmup(self, obs, infos)
+            obs, infos = warmup(self, obs, infos)
+            if "contact_variant" in self.config["world_model"]:
+                self.assistant.activate()
         return obs, infos
 
     def training_elapsed(self):
@@ -115,7 +121,11 @@ class Experiment:
             clip = self.runner.cfg["normalization"]["clip_actions"]
             if hasattr(self.runner.env, "model_transition_valid"):
                 done = done | ~self.runner.env.model_transition_valid
-            self.assistant.collect(self.before, action.clamp(-clip, clip), snapshot(self.runner.env), done)
+            if "contact_variant" in self.config["world_model"]:
+                self.assistant.collect_step(self.before, action.clamp(-1, 1), snapshot(self.runner.env),
+                                            done.bool(), self.runner.env.hit_now)
+            else:
+                self.assistant.collect(self.before, action.clamp(-clip, clip), snapshot(self.runner.env), done)
             self.before = None
 
     def end_iteration(self, iteration, statistics):
@@ -210,12 +220,19 @@ def train(config, group, output, device):
     output = Path(output).resolve()
     if output.exists():
         raise RuntimeError("Training directory already exists; use a new --output: " + str(output))
+    contact = "contact_variant" in config["world_model"]
+    if contact:
+        from .contact import validate
+        validate(config, group, device)
     started = time.perf_counter()
     modules = import_upstream()
     upstream_runner, upstream_env, model_module, _, registry, original = modules
     if config.get("training_scenario", "rolling") == "author_full":
         cfg = author_training_config(original, config, device)
         env_class = make_author_training_class(upstream_env.T1)
+        if contact:
+            from .contact.environment import make_training
+            env_class = make_training(env_class)
     else:
         cfg = scenario_config(original, config, config["seed"], config["num_envs"], device)
         env_class = make_environment_class(upstream_env.T1, config)

@@ -54,6 +54,21 @@ https://github.com/user-attachments/assets/bc0139b0-77c8-46c5-958e-a5e625d141f1
 - [训练时间记录](results/training_provenance.json)、[原始协议与代码哈希](results/paired_8192/plan.json)
 - [模型 manifest / SHA256](artifacts/checkpoints.json)、[v0.1.0 模型发布](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/tag/v0.1.0)
 
+## 辅助梯度消融与触球前策略优化
+
+在世界模型拟合时增加触球样本，能让模型更多地学习碰撞。策略更新还需要回答另一个问题——**哪些动作能让球更快、更准地射向球门？** 为此，D 组优先从触球前的状态开始想象，并根据预测球速、方向和过门线位置的变化计算可微奖励。两项改动仅用于训练，推理时仍使用原策略接口。
+
+下表比较原接触分支 A 与组合方案 D。每组从同一阶段的检查点续训 600 轮，每档评估 1,024 回合。移动球进球率取 0.3 和 0.5 m/s 两档平均。
+
+| 续训起点 | A 组 | D 组 | D − A（百分点） | 更换评估种子后 D − A（百分点） |
+|---:|---:|---:|---:|---:|
+| 8,800 轮 | 54.00% | 43.85% | −10.16 | −10.01 |
+| 13,000 轮 | 66.65% | **74.66%** | **+8.01** | **+6.45** |
+
+**改进效果随起点变化。** D 组在 13,000 轮起点多进了 164 球，在 8,800 轮起点少进了 208 球。两组都使用辅助梯度。另有四个训练阶段的开关对照，单独检验辅助梯度本身的作用。所有起点来自同一条训练轨迹。上方每档 8,192 回合的主评估与发布权重均保持原样。
+
+[五组对照、开关实验与复现步骤](docs/CONTACT_GRADIENT.md) · [汇总数据](results/contact_gradient/summary.json) · [匿名逐回合记录](results/contact_gradient/trials.csv.gz)
+
 ## 安装
 
 验证环境：Linux、Python 3.8.20、PyTorch 2.4.1+cu118、NumPy 1.23.5、Pinocchio 2.7.0、Isaac Gym Preview 4。RTX 4070 12GB、Ryzen 5 9600X、约 48GB RAM 已完成长时间训练。RTX 50 系显卡不在这个旧版 CUDA 环境的已验证支持范围内。
