@@ -2,7 +2,8 @@ name: Source and release installer checks
 on: [push, pull_request]
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # Python 3.8 builds are available for 24.04 but not 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -11,3 +12,5 @@ jobs:
       - run: python -m compileall -q scripts
       - run: bash -n soccer-small scripts/setup_soccer_env.sh
       - run: python -m unittest scripts.test_release_assets -v
+      - run: "python -m pip install --only-binary=:all: numpy==1.23.5"
+      - run: python -m scripts.contact_results --check
