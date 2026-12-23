@@ -24,22 +24,24 @@ SuperMimic-inspired differentiable world-model auxiliary updates for retraining 
 
 [两个起点的设计与样本量](results/paired_continuation/README.md) · [统计汇总](results/paired_continuation/summary.json) · [发布权重 SHA256](artifacts/checkpoint_20486.json)
 
-## 动作对比演示 · 第 19,886 轮基线
+## 动作对比演示 · 作者原模型与 79.07% 模型
 
-![作者与自训19886轮模型的完整动作对比录屏，自动循环播放](docs/assets/policy-comparison.gif)
+![作者原模型与第 20,486 轮 D 方案的三档射门对比，自动循环播放](docs/assets/policy-comparison.gif)
 
-**蓝色透明：作者发布模型；金色实体：自训19886轮模型。** 动图保留约95秒完整录屏时长，自动循环播放；展开下方播放器可暂停或拖动进度。GitHub启用“减少动画”时，自动播放会遵循访客设置。
+**蓝色半透明为作者原模型，金色实体为第 20,486 轮 D 方案。** 动图约 95 秒，自动循环播放。展开下方播放器可暂停或拖动进度。GitHub 启用“减少动画”时，自动播放会遵循访客设置。
 
 <details>
-<summary>完整视频播放器与原始录屏下载</summary>
+<summary>完整视频播放器与原始视频下载</summary>
 
-https://github.com/user-attachments/assets/bc0139b0-77c8-46c5-958e-a5e625d141f1
+https://github.com/user-attachments/assets/37b8bbcf-75ae-4ab7-9c4a-0506aa309353
 
-[下载原始分辨率录屏（约44 MB）](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.1.0/soccer-policy-comparison-original.mp4)
+[下载原始分辨率视频（2880 × 1620，30 fps，约 90 MB）](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.2.0/author-vs-20486-D-original.mp4)
 
 </details>
 
-录屏展示不同球速和固定试次下的动作，两策略独立仿真后叠加。大样本进球率见下方统一评估结果。
+视频依次展示静止球、0.3 m/s 和 0.5 m/s 滚动球，每档保留前 4 个固定试次。两套策略在相同初始条件下独立仿真，再将动作与球路叠加。触球附近同步慢放至 0.5 倍速，侧栏显示仿真时间和射门结果。
+
+这 12 对试次用于观察动作。**79.07%** 来自第 20,486 轮 D 方案的 [24,576 回合独立评测](results/paired_continuation/README.md)。[查看轨迹与配对校验](results/paired_continuation/visualization) · [视频时间轴](docs/assets/policy-comparison.json)
 
 ## 从头训练至第 19,886 轮
 
@@ -156,17 +158,17 @@ python -m scripts.reproduce align --config configs/train_4070.json
 
 ## 作者蓝色透明 / 自训实体可视化
 
-已包含 4070 录制的 GPU 轨迹，无需重新训练或 GPU 仿真。先运行 `prepare` 获取机器人 URDF/网格，再使用独立的 Python 3.11 环境：
+仓库已包含上方演示的两组 GPU 仿真轨迹，无需重新训练或运行 GPU 仿真。先运行 `prepare` 获取机器人 URDF/网格，再使用独立的 Python 3.11 环境：
 
 ```bash
 conda create -n soccer_viewer python=3.11 -y
 conda activate soccer_viewer
 python -m pip install -r requirements-soccer-viewer.txt
 python -m scripts.soccer_small.overlay_viewer \
-  --recordings results/paired_8192/visualization --port 16008
+  --recordings results/paired_continuation/visualization --port 16008
 ```
 
-打开 <http://127.0.0.1:16008>。作者蓝色透明，自训 19886 轮金色实体；可切换球速、前 4 个固定试次和播放速度。两策略独立仿真后叠加，不互相碰撞，不筛选成功片段。回放用于看动作，不替代大样本统计。
+打开 <http://127.0.0.1:16008>。作者原模型为蓝色半透明，第 20,486 轮 D 方案为金色实体。可切换球速、固定试次和播放速度。保留全部试次，包括未进球的片段。
 
 ## 来源、引用与许可
 

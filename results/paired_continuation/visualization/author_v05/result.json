@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "checkpoint": "third_party/soccer_small/code/logs/model.pth",
+  "checkpoint_sha256": "fed54f8af5976c49b39f381ff3325b621922932fa33153e594befab3c928d3db",
+  "source_global_update": null,
+  "speed_m_s": 0.5,
+  "seed": 21461027,
+  "dt": 0.02,
+  "frames": 404,
+  "num_trials": 4,
+  "simulation_envs": 256,
+  "recorded_env_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "joint_names": [
+    "AAHead_yaw",
+    "Head_pitch",
+    "Waist",
+    "Left_Hip_Pitch",
+    "Left_Hip_Roll",
+    "Left_Hip_Yaw",
+    "Left_Knee_Pitch",
+    "Left_Ankle_Pitch",
+    "Left_Ankle_Roll",
+    "Right_Hip_Pitch",
+    "Right_Hip_Roll",
+    "Right_Hip_Yaw",
+    "Right_Knee_Pitch",
+    "Right_Ankle_Pitch",
+    "Right_Ankle_Roll"
+  ],
+  "events": [
+    {
+      "done": true,
+      "goal": true,
+      "fall": false,
+      "kick_time_s": 5.779999732971191,
+      "terminal_seconds": 7.98
+    },
+    {
+      "done": true,
+      "goal": true,
+      "fall": false,
+      "kick_time_s": 5.073999881744385,
+      "terminal_seconds": 8.06
+    },
+    {
+      "done": true,
+      "goal": true,
+      "fall": false,
+      "kick_time_s": 5.849999904632568,
+      "terminal_seconds": 7.62
+    },
+    {
+      "done": true,
+      "goal": true,
+      "fall": false,
+      "kick_time_s": 5.625999927520752,
+      "terminal_seconds": 8.02
+    }
+  ],
+  "initial_state_observation_sha256": "cfb7656cf7a5f9bb7827ad19040f5a6ffcd1de888d08150ef1ea7cd533e4c134",
+  "physics_tensors_sha256": "ac33e84a9e56515adf02b78ee58c29a4c12b376200262d9baf64ba5b6f00a08a",
+  "backend": "Isaac Gym / GPU PhysX",
+  "purpose": "qualitative motion replay; not the official GPU success-rate evaluation",
+  "terminal_pose_frozen_before_auto_reset": true,
+  "trajectory_sha256": "eb2fa1f6684bb95c791d4a07bb79c6dd25f742df640e48c599d73f74ece27a33"
+}

@@ -1,26 +1,151 @@
 {
-  "source_filename": "Screencast from 2026-10-29 14-38-29.mp4",
-  "source_duration_seconds": 95.2785,
-  "source_sha256": "3b067003bdd5f1ce305ade5fbfd38b6b4c25cbc21e6aaef0b4e4d9139da1b08d",
-  "original_download_url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.1.0/soccer-policy-comparison-original.mp4",
+  "recordings": "results/paired_continuation/visualization",
+  "source_global_update": 20486,
+  "author_checkpoint_sha256": "fed54f8af5976c49b39f381ff3325b621922932fa33153e594befab3c928d3db",
+  "source_checkpoint_sha256": "73a96babc17c02cbb6bc3e5853ae048dca8717025c8fb184d4baec3fa59990ec",
+  "original_download_url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.2.0/author-vs-20486-D-original.mp4",
+  "original_video": {
+    "sha256": "d3004f9f44a6df22d8186417fe0d12bc58d6beb599cc29357bd9debcd55447a8",
+    "bytes": 90279945,
+    "width": 2880,
+    "height": 1620,
+    "frames": 2859,
+    "duration_seconds": 95.3,
+    "codec": "h264 / yuv420p",
+    "fps": 30
+  },
   "gif": {
-    "path": "docs/assets/policy-comparison.gif",
-    "sha256": "4707522320640010ce1b89029fe7dffcf385b451315c52fcbedf83da04d878f8",
-    "bytes": 7508803,
+    "sha256": "cd95766566b18514a6523611b4ac7e0a132cc1972a4aa0b25afba6adca3ced95",
+    "bytes": 8545825,
+    "width": 640,
+    "height": 360,
     "frames": 572,
     "duration_seconds": 95.34,
+    "codec": "gif / bgra",
+    "path": "docs/assets/policy-comparison.gif",
     "loop": 0,
-    "fps": 6,
-    "width": 640
+    "fps": 6
   },
   "player_video": {
-    "url": "https://github.com/user-attachments/assets/bc0139b0-77c8-46c5-958e-a5e625d141f1",
-    "sha256": "88d7bedd32e7843d4f6bb2eebfcfd21534b1a66e70f511dc27842fe11488461b",
-    "bytes": 4867129,
-    "duration_seconds": 95.3,
+    "sha256": "c97a542bc217dce86aab70661fb5bfdecd5514dfc15e3217193d332335c869c2",
+    "bytes": 8722301,
     "width": 1536,
-    "fps": 20,
-    "codec": "H.264 / yuv420p"
+    "height": 864,
+    "frames": 1906,
+    "duration_seconds": 95.3,
+    "codec": "h264 / yuv420p",
+    "url": "https://github.com/user-attachments/assets/37b8bbcf-75ae-4ab7-9c4a-0506aa309353",
+    "fps": 20
   },
-  "processing": "Full recording duration retained. Browser top bar cropped by 92 pixels; resized and frame-rate reduced. Original release asset byte-identical to supplied file."
+  "processing": "Independent GPU rollouts rendered with T1 URDF meshes. Playback slows to 0.5x at first contact and holds both terminal poses before switching trials. Frame indices refer to the 30 fps original.",
+  "timeline": [
+    {
+      "speed_m_s": 0.0,
+      "trial": 1,
+      "first_frame": 0,
+      "frames": 205,
+      "terminal_s": 5.5600000000000005,
+      "slow_start_s": 2.3163332017262777,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.0,
+      "trial": 2,
+      "first_frame": 205,
+      "frames": 189,
+      "terminal_s": 5.0600000000000005,
+      "slow_start_s": 2.2723332913716634,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.0,
+      "trial": 3,
+      "first_frame": 394,
+      "frames": 253,
+      "terminal_s": 7.16,
+      "slow_start_s": 2.1943332227071126,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.0,
+      "trial": 4,
+      "first_frame": 647,
+      "frames": 183,
+      "terminal_s": 4.82,
+      "slow_start_s": 2.2523333104451497,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.3,
+      "trial": 1,
+      "first_frame": 830,
+      "frames": 266,
+      "terminal_s": 7.62,
+      "slow_start_s": 2.3803333314259847,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.3,
+      "trial": 2,
+      "first_frame": 1096,
+      "frames": 198,
+      "terminal_s": 5.34,
+      "slow_start_s": 1.9803334744771324,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.3,
+      "trial": 3,
+      "first_frame": 1294,
+      "frames": 230,
+      "terminal_s": 6.4,
+      "slow_start_s": 1.9163331063588462,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.3,
+      "trial": 4,
+      "first_frame": 1524,
+      "frames": 233,
+      "terminal_s": 6.5,
+      "slow_start_s": 2.112333205540975,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.5,
+      "trial": 1,
+      "first_frame": 1757,
+      "frames": 277,
+      "terminal_s": 7.98,
+      "slow_start_s": 2.416333106358846,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.5,
+      "trial": 2,
+      "first_frame": 2034,
+      "frames": 280,
+      "terminal_s": 8.06,
+      "slow_start_s": 2.292333272298177,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.5,
+      "trial": 3,
+      "first_frame": 2314,
+      "frames": 267,
+      "terminal_s": 7.62,
+      "slow_start_s": 2.286333230336507,
+      "slow_duration_s": 0.443333333333333
+    },
+    {
+      "speed_m_s": 0.5,
+      "trial": 4,
+      "first_frame": 2581,
+      "frames": 278,
+      "terminal_s": 8.02,
+      "slow_start_s": 2.1943332227071126,
+      "slow_duration_s": 0.443333333333333
+    }
+  ]
 }
