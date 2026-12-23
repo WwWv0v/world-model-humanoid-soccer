@@ -82,7 +82,10 @@ def main():
     parser.add_argument(
         "--smoke", action="store_true", help="Six updates per arm for integration testing only"
     )
+    parser.add_argument('--final-trials', type=int, help='independent trials per speed (default 1024, smoke 256)')
     args = parser.parse_args()
+    if args.final_trials is not None and args.final_trials < 1:
+        parser.error('--final-trials must be positive')
     if len(set(args.arms)) != len(args.arms) or args.source_iteration <= 0:
         parser.error("Use unique arms and a positive source iteration")
     base = load_config(ROOT / "configs/train_4070.json")
@@ -93,7 +96,8 @@ def main():
         checkpoint_sha256=sha256(args.checkpoint),
         source_iteration=args.source_iteration,
         warmup_control_steps=256,
-        final_trials_per_speed=256 if args.smoke else 1024,
+        final_trials_per_speed=args.final_trials or (256 if args.smoke else 1024),
+        report_global_steps=True,
         shared_warmup_checkpoint=str(cache),
     )
     guard_gpu()

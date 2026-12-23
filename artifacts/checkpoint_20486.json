@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "repository": "WwWv0v/world-model-humanoid-soccer",
+  "archive": {
+    "name": "checkpoint-20486-D-v0.2.0.tar.gz",
+    "url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.2.0/checkpoint-20486-D-v0.2.0.tar.gz",
+    "sha256": "b7f4152a6f475351d15b1164b7c7518412da11da713c3b6b349c80fb758ec1d7",
+    "bytes": 90854062
+  },
+  "transformation": "Three training paths made relative and storage mapped to CPU. Tensor dtypes, shapes and bytes verified against the original.",
+  "models": [
+    {
+      "id": "ours_20486_D",
+      "global_update": 20486,
+      "source_update": 19886,
+      "path": "checkpoints/ours_20486_D.pth",
+      "sha256": "0054b77ae1bb3b9f6147a186c7819f078886fcc3133069dd2a02ee43cfeae280",
+      "source_checkpoint_sha256": "73a96babc17c02cbb6bc3e5853ae048dca8717025c8fb184d4baec3fa59990ec",
+      "all_tensors_identical_to_source": true,
+      "tensor_count": 241,
+      "bytes": 100114969
+    }
+  ]
+}

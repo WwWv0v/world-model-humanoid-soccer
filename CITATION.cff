@@ -3,8 +3,8 @@ message: "Please cite the original soccer paper as well as this experimental rep
 title: "World-Model Humanoid Soccer: SuperMimic-inspired single-GPU retraining"
 authors:
   - name: "WwWv0v"
-version: 0.1.0
-date-released: 2026-10-29
+version: 0.2.0
+date-released: 2026-12-23
 url: "https://github.com/WwWv0v/world-model-humanoid-soccer"
 license: BSD-3-Clause
 type: software

@@ -14,6 +14,9 @@ SDK 自行从 NVIDIA 下载，设置 `ISAAC_GYM_ROOT` 后安装。`doctor` 导�
 
 ## 入口
 
+- 使用 `python -m scripts.release_assets --best` 安装第 20,486 轮 D 方案。离线安装时追加 `--archive /path/to/checkpoint-20486-D-v0.2.0.tar.gz`。见[同起点续训实验](../results/paired_continuation/README.md)。
+- 运行 `python -m scripts.continuation_results --check` 可从 30,720 对回合复算两个起点的统计结果，仅依赖 NumPy 和标准库。
+
 - `python -m scripts.release_assets`：下载并验证两份完整自训保存点；也可 `--archive /path/to/checkpoints-v0.1.0.tar.gz` 离线安装。
 - `python -m scripts.reproduce compare --output outputs/comparison`：当前机器上同 GPU、同种子、同脚本重新评估三模型并录制回放。不等待历史机器的队列。GPU 必须没有其他计算任务，输出目录必须不存在。
 - `python -m scripts.reproduce align --config configs/train_4070.json`：测量作者模型并保存是否对齐原表的审计，再明确冻结公开条件重建协议。原审计返回未对齐时保留该事实，不将其冒充通过。

@@ -1,0 +1,320 @@
+{
+  "trace_sha256": "676bc76c262a6d0437ad11394bb862921dcd9ff44fc1cd757b9c477f8a8beec8",
+  "source": 17400,
+  "end": 18000,
+  "arm": "D",
+  "source_sha256": "c42978d7164ee685c8274c41936f4275289e2210d915d4440f6a74feb986d997",
+  "final_sha256": "bcc7df7555aaad7b47b1fd50e4a534419e21aa92d37f5d7f286e0b0234b70f3a",
+  "learner_sha256": "5be541b141123055710a3b4b941f622a883b02ea961f996dcabc428a8250ff82",
+  "warmup_sha256": "a99441864ed528c95078d2d2a751a15c0184ec9c011069b4bf57ea680cf0f4c9",
+  "updates": 600,
+  "accepted": 499,
+  "max_kl": 1.1271707080595661e-05,
+  "transitions": 58982400,
+  "seconds": 4934.799268282019,
+  "eval_config": {
+    "evaluation_seed": 21261027,
+    "evaluation_envs": 256,
+    "trials_per_speed": 8192,
+    "speeds_m_s": [
+      0.0,
+      0.3,
+      0.5
+    ],
+    "evaluation_physics": "published_randomization",
+    "robot_xy": [
+      0.0,
+      0.0
+    ],
+    "robot_yaw_rad": 0.0,
+    "ball_xy": [
+      3.0,
+      -1.5
+    ],
+    "rolling_direction_xy": [
+      0.0,
+      1.0
+    ],
+    "rolling_velocity_control": "free_motion",
+    "episode_seconds": 60.0,
+    "kick_horizontal_impulse_ns": 0.005,
+    "kick_foot_distance_m": 0.3
+  },
+  "rates": [
+    {
+      "speed_m_s": 0.0,
+      "trials": 8192,
+      "kick_count": 8192,
+      "kick_rate": 1.0,
+      "goal_count": 6490,
+      "goal_rate": 0.792236328125,
+      "goal_ci95": [
+        0.7833148696285465,
+        0.8008838394432306
+      ],
+      "kick_ci95": [
+        0.9995312917117791,
+        1.0
+      ],
+      "fall_rate": 0.006103515625,
+      "timeout_rate": 0.0,
+      "mean_kick_time_s": 2.847807783924509,
+      "kick_time_count": 8192,
+      "goal_cross_rate": 0.7969970703125
+    },
+    {
+      "speed_m_s": 0.3,
+      "trials": 8192,
+      "kick_count": 8192,
+      "kick_rate": 1.0,
+      "goal_count": 6309,
+      "goal_rate": 0.7701416015625,
+      "goal_ci95": [
+        0.7609051858913185,
+        0.7791247820183902
+      ],
+      "kick_ci95": [
+        0.9995312917117791,
+        1.0
+      ],
+      "fall_rate": 0.0054931640625,
+      "timeout_rate": 0.0,
+      "mean_kick_time_s": 2.672661791119026,
+      "kick_time_count": 8192,
+      "goal_cross_rate": 0.7723388671875
+    },
+    {
+      "speed_m_s": 0.5,
+      "trials": 8192,
+      "kick_count": 8191,
+      "kick_rate": 0.9998779296875,
+      "goal_count": 4486,
+      "goal_rate": 0.547607421875,
+      "goal_ci95": [
+        0.536809428864625,
+        0.5583607868989477
+      ],
+      "kick_ci95": [
+        0.9993088142501059,
+        0.9999784512674077
+      ],
+      "fall_rate": 0.004638671875,
+      "timeout_rate": 0.0,
+      "mean_kick_time_s": 2.7867827375007046,
+      "kick_time_count": 8191,
+      "goal_cross_rate": 0.5482177734375
+    }
+  ],
+  "monitor": [
+    {
+      "additional_update": 200,
+      "source_plus_update": 17600,
+      "training_seconds": 1743.089583152905,
+      "summary": [
+        {
+          "speed_m_s": 0.0,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 191,
+          "goal_rate": 0.74609375,
+          "goal_ci95": [
+            0.6894097171973202,
+            0.7955013534680712
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.74310149718076,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.74609375
+        },
+        {
+          "speed_m_s": 0.3,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 221,
+          "goal_rate": 0.86328125,
+          "goal_ci95": [
+            0.8157948225987579,
+            0.9000262817168199
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.00390625,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.619101488031447,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.86328125
+        },
+        {
+          "speed_m_s": 0.5,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 156,
+          "goal_rate": 0.609375,
+          "goal_ci95": [
+            0.5484139251193965,
+            0.6671021062874443
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.01171875,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.6506640017032623,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.6171875
+        }
+      ]
+    },
+    {
+      "additional_update": 400,
+      "source_plus_update": 17800,
+      "training_seconds": 3301.9002661737613,
+      "summary": [
+        {
+          "speed_m_s": 0.0,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 183,
+          "goal_rate": 0.71484375,
+          "goal_ci95": [
+            0.6566796990946451,
+            0.7666553625973633
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.0078125,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.5929530672729015,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.71484375
+        },
+        {
+          "speed_m_s": 0.3,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 190,
+          "goal_rate": 0.7421875,
+          "goal_ci95": [
+            0.6853000003835401,
+            0.7919140691601785
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.00390625,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.5310624269768596,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.7421875
+        },
+        {
+          "speed_m_s": 0.5,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 128,
+          "goal_rate": 0.5,
+          "goal_ci95": [
+            0.43920555858906296,
+            0.560794441410937
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.01171875,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.6491014882922173,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.50390625
+        }
+      ]
+    },
+    {
+      "additional_update": 600,
+      "source_plus_update": 18000,
+      "training_seconds": 4934.793488286901,
+      "summary": [
+        {
+          "speed_m_s": 0.0,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 206,
+          "goal_rate": 0.8046875,
+          "goal_ci95": [
+            0.7517702074567393,
+            0.8485958800337453
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.0078125,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.7833280516788363,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.80859375
+        },
+        {
+          "speed_m_s": 0.3,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 194,
+          "goal_rate": 0.7578125,
+          "goal_ci95": [
+            0.7017722273812026,
+            0.8062298466492075
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.641492106951773,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.7578125
+        },
+        {
+          "speed_m_s": 0.5,
+          "trials": 256,
+          "kick_count": 256,
+          "kick_rate": 1.0,
+          "goal_count": 135,
+          "goal_rate": 0.52734375,
+          "goal_ci95": [
+            0.4662346942501266,
+            0.5876443136015835
+          ],
+          "kick_ci95": [
+            0.9852161435741286,
+            0.9999999999999999
+          ],
+          "fall_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_kick_time_s": 2.763226487673819,
+          "kick_time_count": 256,
+          "goal_cross_rate": 0.52734375
+        }
+      ]
+    }
+  ]
+}

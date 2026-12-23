@@ -1,0 +1,159 @@
+{
+  "17400": {
+    "paired_trials_per_speed": 2048,
+    "on": {
+      "goals": [
+        1559,
+        1582,
+        1361
+      ],
+      "goal_rate": 0.7327473958333334,
+      "moving_goal_rate": 0.718505859375,
+      "fall_rate": 0.008463541666666666,
+      "kick_rate": 0.9998372395833334,
+      "mean_kick_seconds": 2.543325
+    },
+    "D": {
+      "goals": [
+        1626,
+        1579,
+        1119
+      ],
+      "goal_rate": 0.7037760416666666,
+      "moving_goal_rate": 0.65869140625,
+      "fall_rate": 0.006184895833333333,
+      "kick_rate": 1.0,
+      "mean_kick_seconds": 2.758079
+    },
+    "D_minus_on": {
+      "overall": {
+        "extra_goals": -178,
+        "delta_pp": -2.897135,
+        "confidence": 0.975,
+        "interval_pp": [
+          -4.76888,
+          -1.009115
+        ]
+      },
+      "moving": {
+        "extra_goals": -245,
+        "delta_pp": -5.981445,
+        "confidence": 0.95,
+        "interval_pp": [
+          -8.056641,
+          -3.857422
+        ]
+      },
+      "0.0": {
+        "extra_goals": 67,
+        "delta_pp": 3.271484,
+        "confidence": 0.95,
+        "interval_pp": [
+          0.830078,
+          5.615234
+        ]
+      },
+      "0.3": {
+        "extra_goals": -3,
+        "delta_pp": -0.146484,
+        "confidence": 0.95,
+        "interval_pp": [
+          -2.685547,
+          2.392578
+        ]
+      },
+      "0.5": {
+        "extra_goals": -242,
+        "delta_pp": -11.816406,
+        "confidence": 0.95,
+        "interval_pp": [
+          -14.697266,
+          -8.886719
+        ]
+      }
+    }
+  },
+  "19886": {
+    "paired_trials_per_speed": 8192,
+    "on": {
+      "goals": [
+        7010,
+        6661,
+        5035
+      ],
+      "goal_rate": 0.7611490885416666,
+      "moving_goal_rate": 0.7138671875,
+      "fall_rate": 0.009806315104166666,
+      "kick_rate": 0.9997151692708334,
+      "mean_kick_seconds": 2.670534
+    },
+    "D": {
+      "goals": [
+        7015,
+        7039,
+        5378
+      ],
+      "goal_rate": 0.7906901041666666,
+      "moving_goal_rate": 0.75787353515625,
+      "fall_rate": 0.006266276041666667,
+      "kick_rate": 0.9999186197916666,
+      "mean_kick_seconds": 2.558211
+    },
+    "D_minus_on": {
+      "overall": {
+        "extra_goals": 726,
+        "delta_pp": 2.954102,
+        "confidence": 0.975,
+        "interval_pp": [
+          2.071126,
+          3.865611
+        ]
+      },
+      "moving": {
+        "extra_goals": 721,
+        "delta_pp": 4.400635,
+        "confidence": 0.95,
+        "interval_pp": [
+          3.393555,
+          5.444336
+        ]
+      },
+      "0.0": {
+        "extra_goals": 5,
+        "delta_pp": 0.061035,
+        "confidence": 0.95,
+        "interval_pp": [
+          -1.025391,
+          1.159668
+        ]
+      },
+      "0.3": {
+        "extra_goals": 378,
+        "delta_pp": 4.614258,
+        "confidence": 0.95,
+        "interval_pp": [
+          3.503418,
+          5.773926
+        ]
+      },
+      "0.5": {
+        "extra_goals": 343,
+        "delta_pp": 4.187012,
+        "confidence": 0.95,
+        "interval_pp": [
+          2.661133,
+          5.688477
+        ]
+      }
+    }
+  },
+  "D_20486_minus_historical_19886": {
+    "extra_goals": 135,
+    "delta_pp": 0.549316,
+    "confidence": 0.95,
+    "interval_pp": [
+      -0.211589,
+      1.338806
+    ]
+  }
+}

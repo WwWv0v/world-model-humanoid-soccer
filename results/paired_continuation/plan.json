@@ -1,0 +1,30 @@
+{
+  "source_sha256": {
+    "17400": "c42978d7164ee685c8274c41936f4275289e2210d915d4440f6a74feb986d997",
+    "19886": "b68989150a579f9c73313ecec766401e79ad45bceac8a926f77872d26146dfd7"
+  },
+  "arms": {
+    "17400": [
+      "D",
+      "on"
+    ],
+    "19886": [
+      "on",
+      "D"
+    ]
+  },
+  "endpoints": [
+    18000,
+    20486
+  ],
+  "seed": 42,
+  "updates": 600,
+  "warmup": 256,
+  "training_transitions_per_arm": 58982400,
+  "trials_per_speed": 8192,
+  "eval_seed": 21261027,
+  "primary": "D minus on: equal mean over [0,0.3,0.5] m/s at update 600",
+  "secondary": "two moving speeds, per speed, falls, kick time and timing",
+  "intervals": "paired bootstrap, 256 slots, B=10000, seed=20261222, 97.5% for each of two primary comparisons; 95% exploratory otherwise",
+  "code_revision": "15341e66b46f86a1dc52c0ac73eee175b4885f25"
+}
