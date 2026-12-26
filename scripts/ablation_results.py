@@ -72,6 +72,43 @@ def stats(x):
                 falls=int(f.sum()), kicks=int(k.sum()), mean_kick_s=round(float(t[k > 0].mean()), 6))
 
 
+def verify_replay():
+    manifest = read(ROOT / 'docs' / 'assets' / 'policy-comparison.json')
+    folder = ROOT / manifest['recordings']
+    assert folder == DATA / 'visualization' and read(folder / 'paired_conditions.json')['passed']
+    model = read(ROOT / 'artifacts' / 'checkpoint_20486_off.json')['models'][1]
+    assert manifest['replay_checkpoint_sha256'] == model['sha256']
+    assert manifest['source_checkpoint_sha256'] == model['source_checkpoint_sha256']
+    gif = ROOT / manifest['gif']['path']
+    assert hashlib.sha256(gif.read_bytes()).hexdigest() == manifest['gif']['sha256']
+    readme = (ROOT / 'README.md').read_text(encoding='utf8')
+    assert all(s in readme for s in (manifest['gif']['path'], manifest['player_video']['url'],
+                                     manifest['original_download_url']))
+    offset = 0
+    assert len(manifest['timeline']) == 12
+    for i, tag in enumerate(('0', '03', '05')):
+        pair = []
+        for who in ('author', 'ours'):
+            path = folder / (who + '_v' + tag)
+            meta = read(path / 'result.json')
+            pair.append(meta)
+            assert meta['speed_m_s'] == SPEEDS[i] and meta['recorded_env_indices'] == list(range(4))
+            assert meta['checkpoint_sha256'] == (model['sha256'] if who == 'ours'
+                                                 else manifest['author_checkpoint_sha256'])
+            trajectory = path / 'trajectory.npz'
+            assert hashlib.sha256(trajectory.read_bytes()).hexdigest() == meta['trajectory_sha256']
+            with np.load(trajectory) as poses:
+                assert all(poses[k].shape[:2] == (meta['frames'], 4) for k in poses)
+        for key in ('initial_state_observation_sha256', 'physics_tensors_sha256', 'seed', 'backend'):
+            assert pair[0][key] == pair[1][key]
+        for j in range(4):
+            clip = manifest['timeline'][4 * i + j]
+            assert (clip['speed_m_s'], clip['trial'], clip['first_frame']) == (SPEEDS[i], j + 1, offset)
+            assert clip['terminal_s'] == max(m['events'][j]['terminal_seconds'] for m in pair)
+            offset += clip['frames']
+    assert offset == manifest['original_video']['frames']
+
+
 def compute():
     samples = load()
     idx = np.random.default_rng(20261226).integers(0, 256, (10000, 256))
@@ -121,8 +158,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     result = compute()
     if args.check:
+        verify_replay()
         if result != read(DATA / 'summary.json'):
             raise SystemExit('Published summary does not match the trial records')
-        print('Verified fixed checkpoints, training pairs, holdout and export test.')
+        print('Verified fixed checkpoints, training pairs, holdout export test and replay metadata.')
     else:
         print(json.dumps(result, indent=2))
