@@ -1,47 +1,47 @@
 # World-Model Humanoid Soccer
 
-**人形机器人射门策略 · 第 20,486 轮 D 方案在 24,576 次仿真射门中进球 19,432 次，三档平均进球率为 79.07%。**
+**人形机器人射门策略 · 第 20,486 轮模型在 24,576 次仿真射门中进球 20,802 次，三档平均进球率为 84.64%。**
 
-[下载 v0.2.0 最优权重](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.2.0/checkpoint-20486-D-v0.2.0.tar.gz) · [校验与安装](#下载和评估) · [配对实验报告](results/paired_continuation/README.md) · [逐回合数据](results/paired_continuation)
+[下载 v0.3.0 权重包](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.3.0/checkpoint-20486-off-seed2027-v0.3.0.tar.gz) · [仅下载推理权重（14 MB）](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.3.0/ours_20486_off_seed2027.pth) · [校验与安装](#下载和评估) · [多种子对照报告](results/continuation_ablation/README.md) · [逐回合数据](results/continuation_ablation/trials.csv.gz)
 
 SuperMimic-inspired differentiable world-model auxiliary updates for retraining the open-source T1 soccer policy on one consumer GPU. An independent experiment, not an official implementation of either paper.
 
 本项目基于 [Learning Vision-Driven Reactive Soccer Skills for Humanoid Robots](https://arxiv.org/abs/2511.03996) 的公开代码，在原有 PPO/AMP 中加入动力学预测、短时可微 rollout 和受 KL 约束的辅助策略更新。策略和判别器从随机初始化开始训练，物理采样由 Isaac Gym 完成。训练时，D 方案优先从触球前的状态展开预测，用球速、方向和过门线位置构造可微射门奖励。部署时，策略直接输出动作，无需运行世界模型。
 
-## 最新结果 · 触球前的策略优化
+## 最新结果 · 续训阶段的辅助梯度
 
-从同一份第 19,886 轮权重出发，原方法和 D 方案各续训 600 轮。两组均使用 4 步可微想象，每组采集 58,982,400 次物理环境转移。终评每档 8,192 回合，三档等权。
+**本次最高分来自关闭组（off，续训种子 2027）。** 第 19,886 轮的起始策略已经用过世界模型辅助梯度。之后 600 轮继续训练 PPO、AMP 和单步世界模型，关闭世界模型对策略的辅助梯度。每组续训采集 58,982,400 次物理环境转移。下表每档评测 8,192 回合，三档等权。
 
-| 第 20,486 轮策略 | 静止球 | 0.3 m/s | 0.5 m/s | 移动球平均 | 三档平均 |
+| 第 20,486 轮策略 | 静止球 | 0.3 m/s | 0.5 m/s | 滚动球平均 | 三档平均 |
 |---|---:|---:|---:|---:|---:|
-| 原方法（on） | 85.57% | 81.31% | 61.46% | 71.39% | 76.11% |
-| **触球优化（D）** | **85.63%** | **85.93%** | **65.65%** | **75.79%** | **79.07%** |
-| D − on（百分点） | +0.06 | +4.61 | +4.19 | +4.40 | +2.95 |
+| 原方法（on，42） | 85.57% | 81.31% | 61.46% | 71.39% | 76.11% |
+| 触球优化（D，42） | **85.63%** | 85.93% | 65.65% | 75.79% | 79.07% |
+| **关闭组（off，2027）** | 85.34% | **87.61%** | **80.98%** | **84.30%** | **84.64%** |
 
-**D 方案多进了 726 球，其中 721 球来自移动球。** 三档平均差的 97.5% 配对区间为 [+2.07, +3.87] 个百分点。差值按原始计数计算。起点会影响结果，在第 17,400 轮起点，D 方案的三档平均进球率为 70.38%，低于同起点原方法的 73.27%。
+与 v0.2.0 的 D 组相比，新权重多进 **1,370 球（+5.57 个百分点）**，其中 1,256 球来自 0.5 m/s 档。更换评测种子后，两份权重各测 3,072 回合，进球率分别为 **84.11% 和 77.64%**。两份权重的续训种子不同，且新权重经过小样本筛选，不能把这 5.57 个百分点全部归因于关闭梯度。
 
-79.07% 是目前本项目最高的三档平均实测值。与历史发布的第 19,886 轮模型（78.52%）相比高 **0.55 个百分点**。两次评测使用不同设备，探索性 95% 配对区间为 [−0.21, +1.34] 个百分点，尚不能确认相对旧纪录有稳定提升。所有训练起点来自同一条轨迹。
+**四个续训种子的配对结果**显示，D 组在静止球上均占优（均值 85.57% 对 80.88%），关闭组在滚动球上均占优（79.22% 对 71.14%）。三档平均分别为 75.95% 和 79.78%。这里每档每组取 1,024 回合。对齐辅助更新轮次后，D 组相对匹配组的优势随种子变化。
 
-[两个起点的设计与样本量](results/paired_continuation/README.md) · [统计汇总](results/paired_continuation/summary.json) · [发布权重 SHA256](artifacts/checkpoint_20486.json)
+[复验数据与区间](results/continuation_ablation/summary.json) · [历史双起点实验](results/paired_continuation/README.md) · [发布权重 SHA256](artifacts/checkpoint_20486_off.json)
 
-## 动作对比演示 · 作者原模型与 79.07% 模型
+## 动作对比演示 · 作者原模型与 84.64% 模型
 
-![作者原模型与第 20,486 轮 D 方案的三档射门对比，自动循环播放](docs/assets/policy-comparison.gif)
+![作者原模型与第 20,486 轮关闭组模型的三档射门对比，自动循环播放](docs/assets/policy-comparison.gif)
 
-**蓝色半透明为作者原模型，金色实体为第 20,486 轮 D 方案。** 动图约 95 秒，自动循环播放。展开下方播放器可暂停或拖动进度。GitHub 启用“减少动画”时，自动播放会遵循访客设置。
+**蓝色半透明为作者原模型，金色实体为第 20,486 轮的 84.64% 模型。** 动图约 102 秒，自动循环播放。展开下方播放器可暂停或拖动进度。GitHub 启用“减少动画”时，自动播放会遵循访客设置。
 
 <details>
 <summary>完整视频播放器与原始视频下载</summary>
 
-https://github.com/user-attachments/assets/37b8bbcf-75ae-4ab7-9c4a-0506aa309353
+https://github.com/user-attachments/assets/8a6a01c4-5c74-4453-8f02-cf440526f12d
 
-[下载原始分辨率视频（2880 × 1620，30 fps，约 90 MB）](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.2.0/author-vs-20486-D-original.mp4)
+[下载原始分辨率视频（2880 × 1620，30 fps，约 97 MB）](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.3.0/author-vs-20486-off-2027-original.mp4)
 
 </details>
 
-视频依次展示静止球、0.3 m/s 和 0.5 m/s 滚动球，每档保留前 4 个固定试次。两套策略在相同初始条件下独立仿真，再将动作与球路叠加。触球附近同步慢放至 0.5 倍速，侧栏显示仿真时间和射门结果。
+视频依次展示静止球、0.3 m/s 和 0.5 m/s 滚动球，每档保留前 4 个固定试次。两套策略在相同初始条件下独立仿真，再将动作与球路叠加。首次触球附近同步慢放至 0.5 倍速，侧栏显示仿真时间和射门结果。
 
-这 12 对试次用于观察动作。**79.07%** 来自第 20,486 轮 D 方案的 [24,576 回合独立评测](results/paired_continuation/README.md)。[查看轨迹与配对校验](results/paired_continuation/visualization) · [视频时间轴](docs/assets/policy-comparison.json)
+这 12 对试次使用 CPU PhysX，仅用于观察动作。**84.64%** 来自[24,576 回合 GPU 评测](results/continuation_ablation/README.md)。[查看轨迹与配对校验](results/continuation_ablation/visualization) · [视频时间轴](docs/assets/policy-comparison.json)
 
 ## 从头训练至第 19,886 轮
 
@@ -70,7 +70,7 @@ https://github.com/user-attachments/assets/37b8bbcf-75ae-4ab7-9c4a-0506aa309353
 
 ![三档进球率](docs/assets/goal_rates.png)
 
-作者完整评估器未公开。本仓库根据公开条件重建统一脚本，直接比较发布模型；作者分数不是论文原表数值。结论限于仿真三档射门任务，尚未证明完整足球、实机能力或世界模型的因果加速效果，且只有一个训练种子。
+作者完整评估器未公开。本仓库根据公开条件重建统一脚本，直接比较发布模型；作者分数不是论文原表数值。结论限于仿真三档射门任务，尚未证明完整足球、实机能力或世界模型的因果加速效果，本节基线只使用一个训练种子。
 
 - [完整对照报告](results/paired_8192/comparison.md)、[机器可读结果](results/paired_8192/comparison.json)、[逐回合记录](results/paired_8192/evaluations)
 - [训练时间记录](results/training_provenance.json)、[原始协议与代码哈希](results/paired_8192/plan.json)
@@ -116,7 +116,7 @@ conda activate soccer_legacy_cuda
 
 ## 下载和评估
 
-下载第 20,486 轮 D 方案的完整检查点，安装脚本只依赖 Python 标准库，自动校验压缩包和权重的 SHA256。运行仿真前需完成上方安装步骤。
+下载第 20,486 轮关闭组的推理权重和完整检查点（文件名带 `_full`）。安装脚本只依赖 Python 标准库，自动校验压缩包和权重的 SHA256。运行仿真前需完成上方安装步骤。
 
 ```bash
 python3 -m scripts.release_assets --best
@@ -124,12 +124,14 @@ python3 -m scripts.release_assets --best
 # 每档 8,192 回合，每个进程独立评测一档。请使用新的输出目录。
 for speed in 0.0 0.3 0.5; do
   ./soccer-small eval --device cuda:0 --config configs/evaluate_8192.json \
-    --checkpoint checkpoints/ours_20486_D.pth --speed "$speed" \
-    --output "outputs/ours_20486_D/speed_$speed"
+    --checkpoint checkpoints/ours_20486_off_seed2027_full.pth --speed "$speed" \
+    --output "outputs/ours_20486_off_seed2027/speed_$speed"
 done
 ```
 
-[发布页与离线下载](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/tag/v0.2.0) · [复现实验命令](results/paired_continuation/README.md#复算与复现)
+[发布页与离线下载](https://github.com/WwWv0v/world-model-humanoid-soccer/releases/tag/v0.3.0) · [复算说明](results/continuation_ablation/README.md) · [旧版 D 组](results/paired_continuation/README.md)
+
+运行 `python3 -m scripts.release_assets --d-20486` 可安装 v0.2.0 的 D 组权重。
 
 旧版安装入口仍提供第 17,400 和 19,886 轮两个基础模型。以下命令复现原有的三模型评测与回放。
 
@@ -138,7 +140,7 @@ python3 -m scripts.release_assets
 python -m scripts.reproduce compare --output outputs/comparison
 ```
 
-自训检查点保留策略、判别器、优化器、世界模型、归一化和随机状态。发布前将训练路径改为相对路径，并验证所有张量内容一致。作者权重通过 `prepare` 从原归档获取。当前续训入口支持从原架构基础模型开始训练，D 方案权重可直接评测，暂不支持用它恢复接触分支续训。
+完整自训检查点保留策略、判别器、优化器、世界模型、归一化和随机状态。发布前将训练路径改为相对路径，并验证所有张量内容一致。作者权重通过 `prepare` 从原归档获取。当前续训入口支持从原架构基础模型开始训练，D 方案权重可直接评测，暂不支持用它恢复接触分支续训。
 
 ## 从头训练
 
@@ -158,17 +160,17 @@ python -m scripts.reproduce align --config configs/train_4070.json
 
 ## 作者蓝色透明 / 自训实体可视化
 
-仓库已包含上方演示的两组 GPU 仿真轨迹，无需重新训练或运行 GPU 仿真。先运行 `prepare` 获取机器人 URDF/网格，再使用独立的 Python 3.11 环境：
+仓库已包含上方演示的两组 CPU 仿真轨迹，无需重新训练或运行 GPU 仿真。先运行 `prepare` 获取机器人 URDF/网格，再使用独立的 Python 3.11 环境：
 
 ```bash
 conda create -n soccer_viewer python=3.11 -y
 conda activate soccer_viewer
 python -m pip install -r requirements-soccer-viewer.txt
 python -m scripts.soccer_small.overlay_viewer \
-  --recordings results/paired_continuation/visualization --port 16008
+  --recordings results/continuation_ablation/visualization --port 16008
 ```
 
-打开 <http://127.0.0.1:16008>。作者原模型为蓝色半透明，第 20,486 轮 D 方案为金色实体。可切换球速、固定试次和播放速度。保留全部试次，包括未进球的片段。
+打开 <http://127.0.0.1:16008>。作者原模型为蓝色半透明，第 20,486 轮关闭组模型为金色实体。可切换球速、固定试次和播放速度。保留全部试次，包括未进球的片段。
 
 ## 来源、引用与许可
 

@@ -69,10 +69,17 @@ def install(archive, manifest, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, help='use an existing release archive offline')
-    parser.add_argument('--best', action='store_true',
-                        help='install the 20,486-update D checkpoint instead of the two original baselines')
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument('--best', action='store_true',
+                        help='install the 84.64%% off checkpoint and its inference weights')
+    choice.add_argument('--d-20486', action='store_true',
+                        help='install the previous 79.07%% D checkpoint')
     args = parser.parse_args()
-    filename = 'checkpoint_20486.json' if args.best else 'checkpoints.json'
+    filename = 'checkpoints.json'
+    if args.best:
+        filename = 'checkpoint_20486_off.json'
+    elif args.d_20486:
+        filename = 'checkpoint_20486.json'
     manifest = json.loads((ROOT / 'artifacts' / filename).read_text())
     if args.archive:
         installed = install(args.archive, manifest, ROOT)

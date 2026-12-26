@@ -1,151 +1,154 @@
 {
-  "recordings": "results/paired_continuation/visualization",
+  "recordings": "results/continuation_ablation/visualization",
   "source_global_update": 20486,
   "author_checkpoint_sha256": "fed54f8af5976c49b39f381ff3325b621922932fa33153e594befab3c928d3db",
-  "source_checkpoint_sha256": "73a96babc17c02cbb6bc3e5853ae048dca8717025c8fb184d4baec3fa59990ec",
-  "original_download_url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.2.0/author-vs-20486-D-original.mp4",
+  "source_checkpoint_sha256": "af55ac8f0ba43a38bd562b6df6ea9daf35e8c65c73335d608f44b40a6fa6974e",
+  "original_download_url": "https://github.com/WwWv0v/world-model-humanoid-soccer/releases/download/v0.3.0/author-vs-20486-off-2027-original.mp4",
   "original_video": {
-    "sha256": "d3004f9f44a6df22d8186417fe0d12bc58d6beb599cc29357bd9debcd55447a8",
-    "bytes": 90279945,
+    "sha256": "14ae78f88dbd7b28526ba0cb1271fde37fc03cf4b10d7ca23b97556e75bf8da7",
+    "bytes": 97076981,
     "width": 2880,
     "height": 1620,
-    "frames": 2859,
-    "duration_seconds": 95.3,
+    "frames": 3069,
+    "duration_seconds": 102.3,
     "codec": "h264 / yuv420p",
     "fps": 30
   },
   "gif": {
-    "sha256": "cd95766566b18514a6523611b4ac7e0a132cc1972a4aa0b25afba6adca3ced95",
-    "bytes": 8545825,
+    "sha256": "e25b45136a003d6ea004a155b94fe7bb6eee76bc590455ae55217dbae4d5a603",
+    "bytes": 8996804,
     "width": 640,
     "height": 360,
-    "frames": 572,
-    "duration_seconds": 95.34,
+    "frames": 614,
+    "duration_seconds": 102.34,
     "codec": "gif / bgra",
     "path": "docs/assets/policy-comparison.gif",
     "loop": 0,
     "fps": 6
   },
   "player_video": {
-    "sha256": "c97a542bc217dce86aab70661fb5bfdecd5514dfc15e3217193d332335c869c2",
-    "bytes": 8722301,
+    "sha256": "679d073da96314bfe39ebd72225374702d3fd57bb5a0a1810b428c36631194e9",
+    "bytes": 8724650,
     "width": 1536,
     "height": 864,
-    "frames": 1906,
-    "duration_seconds": 95.3,
+    "frames": 2046,
+    "duration_seconds": 102.3,
     "codec": "h264 / yuv420p",
-    "url": "https://github.com/user-attachments/assets/37b8bbcf-75ae-4ab7-9c4a-0506aa309353",
+    "url": "https://github.com/user-attachments/assets/8a6a01c4-5c74-4453-8f02-cf440526f12d",
     "fps": 20
   },
-  "processing": "Independent GPU rollouts rendered with T1 URDF meshes. Playback slows to 0.5x at first contact and holds both terminal poses before switching trials. Frame indices refer to the 30 fps original.",
+  "processing": "Independent CPU PhysX rollouts rendered with T1 URDF meshes. Playback slows to 0.5x at first contact and holds both terminal poses before switching trials. Frame indices refer to the 30 fps original.",
   "timeline": [
     {
       "speed_m_s": 0.0,
       "trial": 1,
       "first_frame": 0,
-      "frames": 205,
-      "terminal_s": 5.5600000000000005,
-      "slow_start_s": 2.3163332017262777,
-      "slow_duration_s": 0.443333333333333
+      "frames": 312,
+      "terminal_s": 9.18,
+      "slow_start_s": 2.5239999771118162,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.0,
       "trial": 2,
-      "first_frame": 205,
-      "frames": 189,
-      "terminal_s": 5.0600000000000005,
-      "slow_start_s": 2.2723332913716634,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 312,
+      "frames": 209,
+      "terminal_s": 5.76,
+      "slow_start_s": 2.542000102996826,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.0,
       "trial": 3,
-      "first_frame": 394,
-      "frames": 253,
-      "terminal_s": 7.16,
-      "slow_start_s": 2.1943332227071126,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 521,
+      "frames": 377,
+      "terminal_s": 11.32,
+      "slow_start_s": 2.4239998340606688,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.0,
       "trial": 4,
-      "first_frame": 647,
-      "frames": 183,
-      "terminal_s": 4.82,
-      "slow_start_s": 2.2523333104451497,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 898,
+      "frames": 229,
+      "terminal_s": 6.44,
+      "slow_start_s": 2.48399977684021,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.3,
       "trial": 1,
-      "first_frame": 830,
-      "frames": 266,
-      "terminal_s": 7.62,
-      "slow_start_s": 2.3803333314259847,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 1127,
+      "frames": 248,
+      "terminal_s": 7.0200000000000005,
+      "slow_start_s": 2.530000019073486,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.3,
       "trial": 2,
-      "first_frame": 1096,
-      "frames": 198,
-      "terminal_s": 5.34,
-      "slow_start_s": 1.9803334744771324,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 1375,
+      "frames": 270,
+      "terminal_s": 7.8,
+      "slow_start_s": 2.4559998989105223,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.3,
       "trial": 3,
-      "first_frame": 1294,
-      "frames": 230,
-      "terminal_s": 6.4,
-      "slow_start_s": 1.9163331063588462,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 1645,
+      "frames": 241,
+      "terminal_s": 6.8,
+      "slow_start_s": 2.5020001411437987,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.3,
       "trial": 4,
-      "first_frame": 1524,
-      "frames": 233,
-      "terminal_s": 6.5,
-      "slow_start_s": 2.112333205540975,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 1886,
+      "frames": 243,
+      "terminal_s": 6.88,
+      "slow_start_s": 2.527999925613403,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.5,
       "trial": 1,
-      "first_frame": 1757,
-      "frames": 277,
-      "terminal_s": 7.98,
-      "slow_start_s": 2.416333106358846,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 2129,
+      "frames": 271,
+      "terminal_s": 7.82,
+      "slow_start_s": 2.461999940872192,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.5,
       "trial": 2,
-      "first_frame": 2034,
-      "frames": 280,
-      "terminal_s": 8.06,
-      "slow_start_s": 2.292333272298177,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 2400,
+      "frames": 262,
+      "terminal_s": 7.5200000000000005,
+      "slow_start_s": 2.355999994277954,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.5,
       "trial": 3,
-      "first_frame": 2314,
-      "frames": 267,
-      "terminal_s": 7.62,
-      "slow_start_s": 2.286333230336507,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 2662,
+      "frames": 194,
+      "terminal_s": 5.24,
+      "slow_start_s": 2.3720000267028807,
+      "slow_duration_s": 0.4
     },
     {
       "speed_m_s": 0.5,
       "trial": 4,
-      "first_frame": 2581,
-      "frames": 278,
-      "terminal_s": 8.02,
-      "slow_start_s": 2.1943332227071126,
-      "slow_duration_s": 0.443333333333333
+      "first_frame": 2856,
+      "frames": 213,
+      "terminal_s": 5.88,
+      "slow_start_s": 2.4999998092651365,
+      "slow_duration_s": 0.4
     }
-  ]
+  ],
+  "replay_checkpoint_sha256": "52a1ce4bb7dce5a2473f5d730523de3844505182321cca7d7836f5ee8512a05f",
+  "continuation_arm": "off",
+  "continuation_seed": 2027
 }

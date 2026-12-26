@@ -47,4 +47,4 @@ python -m scripts.contact_ablation --checkpoint checkpoints/ours_19886.pth \
   --source-iteration 19886 --arms on D --final-trials 8192 --output outputs/paired_19886
 ```
 
-使用 `python -m scripts.release_assets --best` 安装第 20,486 轮 D 权重。评测入口见[项目首页](../../README.md#下载和评估)。[发布清单](../../artifacts/checkpoint_20486.json)将评测时的原始权重哈希映射到已移除机器路径的公开文件。
+使用 `python -m scripts.release_assets --d-20486` 安装第 20,486 轮 D 权重。评测入口见[项目首页](../../README.md#下载和评估)。[发布清单](../../artifacts/checkpoint_20486.json)将评测时的原始权重哈希映射到已移除机器路径的公开文件。
