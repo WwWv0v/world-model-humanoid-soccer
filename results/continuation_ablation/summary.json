@@ -1,0 +1,1951 @@
+{
+  "metrics": {
+    "screen": {
+      "off42": {
+        "all": {
+          "trials": 3072,
+          "goals": 2396,
+          "goal_pct": 77.99479,
+          "falls": 9,
+          "kicks": 3071,
+          "mean_kick_s": 2.74141
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1622,
+          "goal_pct": 79.19922,
+          "falls": 9,
+          "kicks": 2047,
+          "mean_kick_s": 2.672657
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 774,
+          "goal_pct": 75.58594,
+          "falls": 0,
+          "kicks": 1024,
+          "mean_kick_s": 2.878848
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 869,
+          "goal_pct": 84.86328,
+          "falls": 3,
+          "kicks": 1024,
+          "mean_kick_s": 2.674611
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 753,
+          "goal_pct": 73.53516,
+          "falls": 6,
+          "kicks": 1023,
+          "mean_kick_s": 2.670702
+        }
+      },
+      "matched42": {
+        "all": {
+          "trials": 3072,
+          "goals": 2375,
+          "goal_pct": 77.3112,
+          "falls": 36,
+          "kicks": 3072,
+          "mean_kick_s": 2.649004
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1535,
+          "goal_pct": 74.95117,
+          "falls": 24,
+          "kicks": 2048,
+          "mean_kick_s": 2.622797
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 840,
+          "goal_pct": 82.03125,
+          "falls": 12,
+          "kicks": 1024,
+          "mean_kick_s": 2.70142
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 812,
+          "goal_pct": 79.29688,
+          "falls": 13,
+          "kicks": 1024,
+          "mean_kick_s": 2.592738
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 723,
+          "goal_pct": 70.60547,
+          "falls": 11,
+          "kicks": 1024,
+          "mean_kick_s": 2.652855
+        }
+      },
+      "on123": {
+        "all": {
+          "trials": 3072,
+          "goals": 2312,
+          "goal_pct": 75.26042,
+          "falls": 20,
+          "kicks": 3072,
+          "mean_kick_s": 2.73369
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1465,
+          "goal_pct": 71.5332,
+          "falls": 13,
+          "kicks": 2048,
+          "mean_kick_s": 2.690472
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 847,
+          "goal_pct": 82.71484,
+          "falls": 7,
+          "kicks": 1024,
+          "mean_kick_s": 2.820127
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 810,
+          "goal_pct": 79.10156,
+          "falls": 7,
+          "kicks": 1024,
+          "mean_kick_s": 2.641881
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 655,
+          "goal_pct": 63.96484,
+          "falls": 6,
+          "kicks": 1024,
+          "mean_kick_s": 2.739062
+        }
+      },
+      "D123": {
+        "all": {
+          "trials": 3072,
+          "goals": 2369,
+          "goal_pct": 77.11589,
+          "falls": 32,
+          "kicks": 3072,
+          "mean_kick_s": 2.767629
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1487,
+          "goal_pct": 72.60742,
+          "falls": 28,
+          "kicks": 2048,
+          "mean_kick_s": 2.703275
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 882,
+          "goal_pct": 86.13281,
+          "falls": 4,
+          "kicks": 1024,
+          "mean_kick_s": 2.896338
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 812,
+          "goal_pct": 79.29688,
+          "falls": 13,
+          "kicks": 1024,
+          "mean_kick_s": 2.680377
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 675,
+          "goal_pct": 65.91797,
+          "falls": 15,
+          "kicks": 1024,
+          "mean_kick_s": 2.726174
+        }
+      },
+      "off123": {
+        "all": {
+          "trials": 3072,
+          "goals": 2410,
+          "goal_pct": 78.45052,
+          "falls": 32,
+          "kicks": 3072,
+          "mean_kick_s": 2.665941
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1583,
+          "goal_pct": 77.29492,
+          "falls": 29,
+          "kicks": 2048,
+          "mean_kick_s": 2.61928
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 827,
+          "goal_pct": 80.76172,
+          "falls": 3,
+          "kicks": 1024,
+          "mean_kick_s": 2.759264
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 851,
+          "goal_pct": 83.10547,
+          "falls": 12,
+          "kicks": 1024,
+          "mean_kick_s": 2.617152
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 732,
+          "goal_pct": 71.48438,
+          "falls": 17,
+          "kicks": 1024,
+          "mean_kick_s": 2.621408
+        }
+      },
+      "on2027": {
+        "all": {
+          "trials": 3072,
+          "goals": 2243,
+          "goal_pct": 73.01432,
+          "falls": 32,
+          "kicks": 3072,
+          "mean_kick_s": 2.678825
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1502,
+          "goal_pct": 73.33984,
+          "falls": 17,
+          "kicks": 2048,
+          "mean_kick_s": 2.662659
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 741,
+          "goal_pct": 72.36328,
+          "falls": 15,
+          "kicks": 1024,
+          "mean_kick_s": 2.711156
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 753,
+          "goal_pct": 73.53516,
+          "falls": 8,
+          "kicks": 1024,
+          "mean_kick_s": 2.638473
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 749,
+          "goal_pct": 73.14453,
+          "falls": 9,
+          "kicks": 1024,
+          "mean_kick_s": 2.686846
+        }
+      },
+      "D2027": {
+        "all": {
+          "trials": 3072,
+          "goals": 2330,
+          "goal_pct": 75.84635,
+          "falls": 44,
+          "kicks": 3071,
+          "mean_kick_s": 2.674925
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1444,
+          "goal_pct": 70.50781,
+          "falls": 37,
+          "kicks": 2047,
+          "mean_kick_s": 2.607714
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 886,
+          "goal_pct": 86.52344,
+          "falls": 7,
+          "kicks": 1024,
+          "mean_kick_s": 2.809281
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 752,
+          "goal_pct": 73.4375,
+          "falls": 27,
+          "kicks": 1023,
+          "mean_kick_s": 2.627836
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 692,
+          "goal_pct": 67.57812,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.587611
+        }
+      },
+      "off2027": {
+        "all": {
+          "trials": 3072,
+          "goals": 2580,
+          "goal_pct": 83.98438,
+          "falls": 21,
+          "kicks": 3072,
+          "mean_kick_s": 2.527182
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1712,
+          "goal_pct": 83.59375,
+          "falls": 19,
+          "kicks": 2048,
+          "mean_kick_s": 2.48613
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 868,
+          "goal_pct": 84.76562,
+          "falls": 2,
+          "kicks": 1024,
+          "mean_kick_s": 2.609287
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 876,
+          "goal_pct": 85.54688,
+          "falls": 9,
+          "kicks": 1024,
+          "mean_kick_s": 2.489676
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 836,
+          "goal_pct": 81.64062,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.482584
+        }
+      },
+      "matched2027": {
+        "all": {
+          "trials": 3072,
+          "goals": 2460,
+          "goal_pct": 80.07812,
+          "falls": 26,
+          "kicks": 3072,
+          "mean_kick_s": 2.627039
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1599,
+          "goal_pct": 78.07617,
+          "falls": 20,
+          "kicks": 2048,
+          "mean_kick_s": 2.558879
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 861,
+          "goal_pct": 84.08203,
+          "falls": 6,
+          "kicks": 1024,
+          "mean_kick_s": 2.763359
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 858,
+          "goal_pct": 83.78906,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.58473
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 741,
+          "goal_pct": 72.36328,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.533027
+        }
+      },
+      "D31415": {
+        "all": {
+          "trials": 3072,
+          "goals": 2195,
+          "goal_pct": 71.45182,
+          "falls": 27,
+          "kicks": 3072,
+          "mean_kick_s": 2.651217
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1334,
+          "goal_pct": 65.13672,
+          "falls": 17,
+          "kicks": 2048,
+          "mean_kick_s": 2.644006
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 861,
+          "goal_pct": 84.08203,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.665639
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 777,
+          "goal_pct": 75.87891,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.570975
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 557,
+          "goal_pct": 54.39453,
+          "falls": 7,
+          "kicks": 1024,
+          "mean_kick_s": 2.717037
+        }
+      },
+      "off31415": {
+        "all": {
+          "trials": 3072,
+          "goals": 2417,
+          "goal_pct": 78.67839,
+          "falls": 18,
+          "kicks": 3072,
+          "mean_kick_s": 2.554946
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1573,
+          "goal_pct": 76.80664,
+          "falls": 8,
+          "kicks": 2048,
+          "mean_kick_s": 2.541326
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 844,
+          "goal_pct": 82.42188,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.582185
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 840,
+          "goal_pct": 82.03125,
+          "falls": 6,
+          "kicks": 1024,
+          "mean_kick_s": 2.491603
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 733,
+          "goal_pct": 71.58203,
+          "falls": 2,
+          "kicks": 1024,
+          "mean_kick_s": 2.591049
+        }
+      },
+      "on42": {
+        "all": {
+          "trials": 3072,
+          "goals": 2350,
+          "goal_pct": 76.4974,
+          "falls": 23,
+          "kicks": 3072,
+          "mean_kick_s": 2.668502
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1473,
+          "goal_pct": 71.92383,
+          "falls": 19,
+          "kicks": 2048,
+          "mean_kick_s": 2.652116
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 877,
+          "goal_pct": 85.64453,
+          "falls": 4,
+          "kicks": 1024,
+          "mean_kick_s": 2.701273
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 835,
+          "goal_pct": 81.54297,
+          "falls": 9,
+          "kicks": 1024,
+          "mean_kick_s": 2.605346
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 638,
+          "goal_pct": 62.30469,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.698887
+        }
+      },
+      "D42": {
+        "all": {
+          "trials": 3072,
+          "goals": 2439,
+          "goal_pct": 79.39453,
+          "falls": 16,
+          "kicks": 3072,
+          "mean_kick_s": 2.556413
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1563,
+          "goal_pct": 76.31836,
+          "falls": 13,
+          "kicks": 2048,
+          "mean_kick_s": 2.522789
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 876,
+          "goal_pct": 85.54688,
+          "falls": 3,
+          "kicks": 1024,
+          "mean_kick_s": 2.62366
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 872,
+          "goal_pct": 85.15625,
+          "falls": 7,
+          "kicks": 1024,
+          "mean_kick_s": 2.481644
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 691,
+          "goal_pct": 67.48047,
+          "falls": 6,
+          "kicks": 1024,
+          "mean_kick_s": 2.563934
+        }
+      }
+    },
+    "large": {
+      "off2027": {
+        "all": {
+          "trials": 24576,
+          "goals": 20802,
+          "goal_pct": 84.64355,
+          "falls": 122,
+          "kicks": 24576,
+          "mean_kick_s": 2.538129
+        },
+        "rolling": {
+          "trials": 16384,
+          "goals": 13811,
+          "goal_pct": 84.29565,
+          "falls": 90,
+          "kicks": 16384,
+          "mean_kick_s": 2.499277
+        },
+        "0.0": {
+          "trials": 8192,
+          "goals": 6991,
+          "goal_pct": 85.33936,
+          "falls": 32,
+          "kicks": 8192,
+          "mean_kick_s": 2.615835
+        },
+        "0.3": {
+          "trials": 8192,
+          "goals": 7177,
+          "goal_pct": 87.60986,
+          "falls": 43,
+          "kicks": 8192,
+          "mean_kick_s": 2.500683
+        },
+        "0.5": {
+          "trials": 8192,
+          "goals": 6634,
+          "goal_pct": 80.98145,
+          "falls": 47,
+          "kicks": 8192,
+          "mean_kick_s": 2.49787
+        }
+      },
+      "on42": {
+        "all": {
+          "trials": 24576,
+          "goals": 18706,
+          "goal_pct": 76.11491,
+          "falls": 241,
+          "kicks": 24569,
+          "mean_kick_s": 2.670533
+        },
+        "rolling": {
+          "trials": 16384,
+          "goals": 11696,
+          "goal_pct": 71.38672,
+          "falls": 177,
+          "kicks": 16377,
+          "mean_kick_s": 2.65275
+        },
+        "0.0": {
+          "trials": 8192,
+          "goals": 7010,
+          "goal_pct": 85.57129,
+          "falls": 64,
+          "kicks": 8192,
+          "mean_kick_s": 2.706083
+        },
+        "0.3": {
+          "trials": 8192,
+          "goals": 6661,
+          "goal_pct": 81.31104,
+          "falls": 94,
+          "kicks": 8190,
+          "mean_kick_s": 2.603788
+        },
+        "0.5": {
+          "trials": 8192,
+          "goals": 5035,
+          "goal_pct": 61.4624,
+          "falls": 83,
+          "kicks": 8187,
+          "mean_kick_s": 2.70173
+        }
+      },
+      "D42": {
+        "all": {
+          "trials": 24576,
+          "goals": 19432,
+          "goal_pct": 79.06901,
+          "falls": 154,
+          "kicks": 24574,
+          "mean_kick_s": 2.558211
+        },
+        "rolling": {
+          "trials": 16384,
+          "goals": 12417,
+          "goal_pct": 75.78735,
+          "falls": 99,
+          "kicks": 16382,
+          "mean_kick_s": 2.524253
+        },
+        "0.0": {
+          "trials": 8192,
+          "goals": 7015,
+          "goal_pct": 85.63232,
+          "falls": 55,
+          "kicks": 8192,
+          "mean_kick_s": 2.626118
+        },
+        "0.3": {
+          "trials": 8192,
+          "goals": 7039,
+          "goal_pct": 85.92529,
+          "falls": 51,
+          "kicks": 8192,
+          "mean_kick_s": 2.492329
+        },
+        "0.5": {
+          "trials": 8192,
+          "goals": 5378,
+          "goal_pct": 65.64941,
+          "falls": 48,
+          "kicks": 8190,
+          "mean_kick_s": 2.556186
+        }
+      }
+    },
+    "holdout": {
+      "off2027": {
+        "all": {
+          "trials": 3072,
+          "goals": 2584,
+          "goal_pct": 84.11458,
+          "falls": 19,
+          "kicks": 3072,
+          "mean_kick_s": 2.549345
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1712,
+          "goal_pct": 83.59375,
+          "falls": 15,
+          "kicks": 2048,
+          "mean_kick_s": 2.518205
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 872,
+          "goal_pct": 85.15625,
+          "falls": 4,
+          "kicks": 1024,
+          "mean_kick_s": 2.611625
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 896,
+          "goal_pct": 87.5,
+          "falls": 8,
+          "kicks": 1024,
+          "mean_kick_s": 2.506529
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 816,
+          "goal_pct": 79.6875,
+          "falls": 7,
+          "kicks": 1024,
+          "mean_kick_s": 2.529881
+        }
+      },
+      "D42": {
+        "all": {
+          "trials": 3072,
+          "goals": 2385,
+          "goal_pct": 77.63672,
+          "falls": 20,
+          "kicks": 3072,
+          "mean_kick_s": 2.57617
+        },
+        "rolling": {
+          "trials": 2048,
+          "goals": 1520,
+          "goal_pct": 74.21875,
+          "falls": 10,
+          "kicks": 2048,
+          "mean_kick_s": 2.551505
+        },
+        "0.0": {
+          "trials": 1024,
+          "goals": 865,
+          "goal_pct": 84.47266,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.6255
+        },
+        "0.3": {
+          "trials": 1024,
+          "goals": 870,
+          "goal_pct": 84.96094,
+          "falls": 6,
+          "kicks": 1024,
+          "mean_kick_s": 2.494992
+        },
+        "0.5": {
+          "trials": 1024,
+          "goals": 650,
+          "goal_pct": 63.47656,
+          "falls": 4,
+          "kicks": 1024,
+          "mean_kick_s": 2.608018
+        }
+      },
+      "matched2027": {
+        "all": {
+          "trials": 1536,
+          "goals": 1236,
+          "goal_pct": 80.46875,
+          "falls": 8,
+          "kicks": 1536,
+          "mean_kick_s": 2.631267
+        },
+        "rolling": {
+          "trials": 1024,
+          "goals": 795,
+          "goal_pct": 77.63672,
+          "falls": 6,
+          "kicks": 1024,
+          "mean_kick_s": 2.570021
+        },
+        "0.0": {
+          "trials": 512,
+          "goals": 441,
+          "goal_pct": 86.13281,
+          "falls": 2,
+          "kicks": 512,
+          "mean_kick_s": 2.753758
+        },
+        "0.3": {
+          "trials": 512,
+          "goals": 438,
+          "goal_pct": 85.54688,
+          "falls": 1,
+          "kicks": 512,
+          "mean_kick_s": 2.566668
+        },
+        "0.5": {
+          "trials": 512,
+          "goals": 357,
+          "goal_pct": 69.72656,
+          "falls": 5,
+          "kicks": 512,
+          "mean_kick_s": 2.573375
+        }
+      },
+      "D2027": {
+        "all": {
+          "trials": 1536,
+          "goals": 1134,
+          "goal_pct": 73.82812,
+          "falls": 15,
+          "kicks": 1535,
+          "mean_kick_s": 2.693565
+        },
+        "rolling": {
+          "trials": 1024,
+          "goals": 700,
+          "goal_pct": 68.35938,
+          "falls": 10,
+          "kicks": 1024,
+          "mean_kick_s": 2.64341
+        },
+        "0.0": {
+          "trials": 512,
+          "goals": 434,
+          "goal_pct": 84.76562,
+          "falls": 5,
+          "kicks": 511,
+          "mean_kick_s": 2.79407
+        },
+        "0.3": {
+          "trials": 512,
+          "goals": 378,
+          "goal_pct": 73.82812,
+          "falls": 4,
+          "kicks": 512,
+          "mean_kick_s": 2.655973
+        },
+        "0.5": {
+          "trials": 512,
+          "goals": 322,
+          "goal_pct": 62.89062,
+          "falls": 6,
+          "kicks": 512,
+          "mean_kick_s": 2.630848
+        }
+      }
+    },
+    "four_seeds": {
+      "D": {
+        "all": {
+          "trials": 12288,
+          "goals": 9333,
+          "goal_pct": 75.95215,
+          "falls": 119,
+          "kicks": 12287,
+          "mean_kick_s": 2.662545
+        },
+        "rolling": {
+          "trials": 8192,
+          "goals": 5828,
+          "goal_pct": 71.14258,
+          "falls": 95,
+          "kicks": 8191,
+          "mean_kick_s": 2.619447
+        },
+        "0.0": {
+          "trials": 4096,
+          "goals": 3505,
+          "goal_pct": 85.57129,
+          "falls": 24,
+          "kicks": 4096,
+          "mean_kick_s": 2.748729
+        },
+        "0.3": {
+          "trials": 4096,
+          "goals": 3213,
+          "goal_pct": 78.44238,
+          "falls": 57,
+          "kicks": 4095,
+          "mean_kick_s": 2.590199
+        },
+        "0.5": {
+          "trials": 4096,
+          "goals": 2615,
+          "goal_pct": 63.84277,
+          "falls": 38,
+          "kicks": 4096,
+          "mean_kick_s": 2.648689
+        }
+      },
+      "off": {
+        "all": {
+          "trials": 12288,
+          "goals": 9803,
+          "goal_pct": 79.77702,
+          "falls": 80,
+          "kicks": 12287,
+          "mean_kick_s": 2.62236
+        },
+        "rolling": {
+          "trials": 8192,
+          "goals": 6490,
+          "goal_pct": 79.22363,
+          "falls": 65,
+          "kicks": 8191,
+          "mean_kick_s": 2.579837
+        },
+        "0.0": {
+          "trials": 4096,
+          "goals": 3313,
+          "goal_pct": 80.88379,
+          "falls": 15,
+          "kicks": 4096,
+          "mean_kick_s": 2.707396
+        },
+        "0.3": {
+          "trials": 4096,
+          "goals": 3436,
+          "goal_pct": 83.88672,
+          "falls": 30,
+          "kicks": 4096,
+          "mean_kick_s": 2.568261
+        },
+        "0.5": {
+          "trials": 4096,
+          "goals": 3054,
+          "goal_pct": 74.56055,
+          "falls": 35,
+          "kicks": 4095,
+          "mean_kick_s": 2.591416
+        }
+      }
+    },
+    "three_seeds": {
+      "D": {
+        "all": {
+          "trials": 9216,
+          "goals": 7138,
+          "goal_pct": 77.45226,
+          "falls": 92,
+          "kicks": 9215,
+          "mean_kick_s": 2.666321
+        },
+        "rolling": {
+          "trials": 6144,
+          "goals": 4494,
+          "goal_pct": 73.14453,
+          "falls": 78,
+          "kicks": 6143,
+          "mean_kick_s": 2.61126
+        },
+        "0.0": {
+          "trials": 3072,
+          "goals": 2644,
+          "goal_pct": 86.06771,
+          "falls": 14,
+          "kicks": 3072,
+          "mean_kick_s": 2.776426
+        },
+        "0.3": {
+          "trials": 3072,
+          "goals": 2436,
+          "goal_pct": 79.29688,
+          "falls": 47,
+          "kicks": 3071,
+          "mean_kick_s": 2.596609
+        },
+        "0.5": {
+          "trials": 3072,
+          "goals": 2058,
+          "goal_pct": 66.99219,
+          "falls": 31,
+          "kicks": 3072,
+          "mean_kick_s": 2.625906
+        }
+      },
+      "off": {
+        "all": {
+          "trials": 9216,
+          "goals": 7386,
+          "goal_pct": 80.14323,
+          "falls": 62,
+          "kicks": 9215,
+          "mean_kick_s": 2.644834
+        },
+        "rolling": {
+          "trials": 6144,
+          "goals": 4917,
+          "goal_pct": 80.0293,
+          "falls": 57,
+          "kicks": 6143,
+          "mean_kick_s": 2.592676
+        },
+        "0.0": {
+          "trials": 3072,
+          "goals": 2469,
+          "goal_pct": 80.37109,
+          "falls": 5,
+          "kicks": 3072,
+          "mean_kick_s": 2.749133
+        },
+        "0.3": {
+          "trials": 3072,
+          "goals": 2596,
+          "goal_pct": 84.50521,
+          "falls": 24,
+          "kicks": 3072,
+          "mean_kick_s": 2.593813
+        },
+        "0.5": {
+          "trials": 3072,
+          "goals": 2321,
+          "goal_pct": 75.55339,
+          "falls": 33,
+          "kicks": 3071,
+          "mean_kick_s": 2.591539
+        }
+      },
+      "on": {
+        "all": {
+          "trials": 9216,
+          "goals": 6905,
+          "goal_pct": 74.92405,
+          "falls": 75,
+          "kicks": 9216,
+          "mean_kick_s": 2.693672
+        },
+        "rolling": {
+          "trials": 6144,
+          "goals": 4440,
+          "goal_pct": 72.26562,
+          "falls": 49,
+          "kicks": 6144,
+          "mean_kick_s": 2.668416
+        },
+        "0.0": {
+          "trials": 3072,
+          "goals": 2465,
+          "goal_pct": 80.24089,
+          "falls": 26,
+          "kicks": 3072,
+          "mean_kick_s": 2.744185
+        },
+        "0.3": {
+          "trials": 3072,
+          "goals": 2398,
+          "goal_pct": 78.0599,
+          "falls": 24,
+          "kicks": 3072,
+          "mean_kick_s": 2.628566
+        },
+        "0.5": {
+          "trials": 3072,
+          "goals": 2042,
+          "goal_pct": 66.47135,
+          "falls": 25,
+          "kicks": 3072,
+          "mean_kick_s": 2.708265
+        }
+      }
+    },
+    "matched_pair_seeds": {
+      "D": {
+        "all": {
+          "trials": 6144,
+          "goals": 4769,
+          "goal_pct": 77.62044,
+          "falls": 60,
+          "kicks": 6143,
+          "mean_kick_s": 2.615659
+        },
+        "rolling": {
+          "trials": 4096,
+          "goals": 3007,
+          "goal_pct": 73.41309,
+          "falls": 50,
+          "kicks": 4095,
+          "mean_kick_s": 2.565241
+        },
+        "0.0": {
+          "trials": 2048,
+          "goals": 1762,
+          "goal_pct": 86.03516,
+          "falls": 10,
+          "kicks": 2048,
+          "mean_kick_s": 2.716471
+        },
+        "0.3": {
+          "trials": 2048,
+          "goals": 1624,
+          "goal_pct": 79.29688,
+          "falls": 34,
+          "kicks": 2047,
+          "mean_kick_s": 2.554704
+        },
+        "0.5": {
+          "trials": 2048,
+          "goals": 1383,
+          "goal_pct": 67.5293,
+          "falls": 16,
+          "kicks": 2048,
+          "mean_kick_s": 2.575772
+        }
+      },
+      "off": {
+        "all": {
+          "trials": 6144,
+          "goals": 4976,
+          "goal_pct": 80.98958,
+          "falls": 30,
+          "kicks": 6143,
+          "mean_kick_s": 2.634279
+        },
+        "rolling": {
+          "trials": 4096,
+          "goals": 3334,
+          "goal_pct": 81.39648,
+          "falls": 28,
+          "kicks": 4095,
+          "mean_kick_s": 2.579371
+        },
+        "0.0": {
+          "trials": 2048,
+          "goals": 1642,
+          "goal_pct": 80.17578,
+          "falls": 2,
+          "kicks": 2048,
+          "mean_kick_s": 2.744067
+        },
+        "0.3": {
+          "trials": 2048,
+          "goals": 1745,
+          "goal_pct": 85.20508,
+          "falls": 12,
+          "kicks": 2048,
+          "mean_kick_s": 2.582143
+        },
+        "0.5": {
+          "trials": 2048,
+          "goals": 1589,
+          "goal_pct": 77.58789,
+          "falls": 16,
+          "kicks": 2047,
+          "mean_kick_s": 2.576597
+        }
+      },
+      "on": {
+        "all": {
+          "trials": 6144,
+          "goals": 4593,
+          "goal_pct": 74.75586,
+          "falls": 55,
+          "kicks": 6144,
+          "mean_kick_s": 2.673663
+        },
+        "rolling": {
+          "trials": 4096,
+          "goals": 2975,
+          "goal_pct": 72.63184,
+          "falls": 36,
+          "kicks": 4096,
+          "mean_kick_s": 2.657388
+        },
+        "0.0": {
+          "trials": 2048,
+          "goals": 1618,
+          "goal_pct": 79.00391,
+          "falls": 19,
+          "kicks": 2048,
+          "mean_kick_s": 2.706215
+        },
+        "0.3": {
+          "trials": 2048,
+          "goals": 1588,
+          "goal_pct": 77.53906,
+          "falls": 17,
+          "kicks": 2048,
+          "mean_kick_s": 2.621909
+        },
+        "0.5": {
+          "trials": 2048,
+          "goals": 1387,
+          "goal_pct": 67.72461,
+          "falls": 19,
+          "kicks": 2048,
+          "mean_kick_s": 2.692866
+        }
+      },
+      "matched": {
+        "all": {
+          "trials": 6144,
+          "goals": 4835,
+          "goal_pct": 78.69466,
+          "falls": 62,
+          "kicks": 6144,
+          "mean_kick_s": 2.638022
+        },
+        "rolling": {
+          "trials": 4096,
+          "goals": 3134,
+          "goal_pct": 76.51367,
+          "falls": 44,
+          "kicks": 4096,
+          "mean_kick_s": 2.590838
+        },
+        "0.0": {
+          "trials": 2048,
+          "goals": 1701,
+          "goal_pct": 83.05664,
+          "falls": 18,
+          "kicks": 2048,
+          "mean_kick_s": 2.73239
+        },
+        "0.3": {
+          "trials": 2048,
+          "goals": 1670,
+          "goal_pct": 81.54297,
+          "falls": 23,
+          "kicks": 2048,
+          "mean_kick_s": 2.588734
+        },
+        "0.5": {
+          "trials": 2048,
+          "goals": 1464,
+          "goal_pct": 71.48438,
+          "falls": 21,
+          "kicks": 2048,
+          "mean_kick_s": 2.592941
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "large_off2027_minus_D42": {
+      "all": {
+        "net": 1370,
+        "gained": 3709,
+        "lost": 2339,
+        "delta_pp": 5.57454,
+        "ci95_pp": [
+          4.8991,
+          6.25
+        ]
+      },
+      "rolling": {
+        "net": 1394,
+        "gained": 2792,
+        "lost": 1398,
+        "delta_pp": 8.5083,
+        "ci95_pp": [
+          7.6477,
+          9.369
+        ]
+      },
+      "0.0": {
+        "net": -24,
+        "gained": 917,
+        "lost": 941,
+        "delta_pp": -0.29297,
+        "ci95_pp": [
+          -1.3553,
+          0.7449
+        ]
+      },
+      "0.3": {
+        "net": 138,
+        "gained": 901,
+        "lost": 763,
+        "delta_pp": 1.68457,
+        "ci95_pp": [
+          0.6592,
+          2.71
+        ]
+      },
+      "0.5": {
+        "net": 1256,
+        "gained": 1891,
+        "lost": 635,
+        "delta_pp": 15.33203,
+        "ci95_pp": [
+          14.0381,
+          16.6138
+        ]
+      }
+    },
+    "after_1024": {
+      "all": {
+        "net": 1226,
+        "gained": 3252,
+        "lost": 2026,
+        "delta_pp": 5.70126,
+        "ci95_pp": [
+          4.9665,
+          6.4267
+        ]
+      },
+      "rolling": {
+        "net": 1234,
+        "gained": 2451,
+        "lost": 1217,
+        "delta_pp": 8.6077,
+        "ci95_pp": [
+          7.6939,
+          9.5006
+        ]
+      },
+      "0.0": {
+        "net": -8,
+        "gained": 801,
+        "lost": 809,
+        "delta_pp": -0.11161,
+        "ci95_pp": [
+          -1.2556,
+          1.0603
+        ]
+      },
+      "0.3": {
+        "net": 127,
+        "gained": 785,
+        "lost": 658,
+        "delta_pp": 1.77176,
+        "ci95_pp": [
+          0.6836,
+          2.8041
+        ]
+      },
+      "0.5": {
+        "net": 1107,
+        "gained": 1666,
+        "lost": 559,
+        "delta_pp": 15.44364,
+        "ci95_pp": [
+          14.0765,
+          16.8248
+        ]
+      }
+    },
+    "holdout_off2027_minus_D42": {
+      "all": {
+        "net": 199,
+        "gained": 496,
+        "lost": 297,
+        "delta_pp": 6.47786,
+        "ci95_pp": [
+          4.7201,
+          8.2357
+        ]
+      },
+      "rolling": {
+        "net": 192,
+        "gained": 361,
+        "lost": 169,
+        "delta_pp": 9.375,
+        "ci95_pp": [
+          7.2266,
+          11.5723
+        ]
+      },
+      "0.0": {
+        "net": 7,
+        "gained": 135,
+        "lost": 128,
+        "delta_pp": 0.68359,
+        "ci95_pp": [
+          -2.3438,
+          3.7134
+        ]
+      },
+      "0.3": {
+        "net": 26,
+        "gained": 118,
+        "lost": 92,
+        "delta_pp": 2.53906,
+        "ci95_pp": [
+          -0.293,
+          5.3711
+        ]
+      },
+      "0.5": {
+        "net": 166,
+        "gained": 243,
+        "lost": 77,
+        "delta_pp": 16.21094,
+        "ci95_pp": [
+          12.8906,
+          19.5312
+        ]
+      }
+    },
+    "holdout_matched_minus_D2027": {
+      "all": {
+        "net": 102,
+        "gained": 276,
+        "lost": 174,
+        "delta_pp": 6.64062,
+        "ci95_pp": [
+          3.9714,
+          9.2448
+        ]
+      },
+      "rolling": {
+        "net": 95,
+        "gained": 214,
+        "lost": 119,
+        "delta_pp": 9.27734,
+        "ci95_pp": [
+          5.957,
+          12.5
+        ]
+      },
+      "0.0": {
+        "net": 7,
+        "gained": 62,
+        "lost": 55,
+        "delta_pp": 1.36719,
+        "ci95_pp": [
+          -2.5391,
+          5.2734
+        ]
+      },
+      "0.3": {
+        "net": 60,
+        "gained": 108,
+        "lost": 48,
+        "delta_pp": 11.71875,
+        "ci95_pp": [
+          7.2266,
+          16.2109
+        ]
+      },
+      "0.5": {
+        "net": 35,
+        "gained": 106,
+        "lost": 71,
+        "delta_pp": 6.83594,
+        "ci95_pp": [
+          1.7578,
+          12.1094
+        ]
+      }
+    },
+    "screen_D_minus_off_42": {
+      "all": {
+        "net": 43,
+        "gained": 465,
+        "lost": 422,
+        "delta_pp": 1.39974,
+        "ci95_pp": [
+          -0.5534,
+          3.3854
+        ]
+      },
+      "rolling": {
+        "net": -59,
+        "gained": 260,
+        "lost": 319,
+        "delta_pp": -2.88086,
+        "ci95_pp": [
+          -5.2734,
+          -0.3906
+        ]
+      },
+      "0.0": {
+        "net": 102,
+        "gained": 205,
+        "lost": 103,
+        "delta_pp": 9.96094,
+        "ci95_pp": [
+          6.4453,
+          13.4766
+        ]
+      },
+      "0.3": {
+        "net": 3,
+        "gained": 112,
+        "lost": 109,
+        "delta_pp": 0.29297,
+        "ci95_pp": [
+          -2.6367,
+          3.3203
+        ]
+      },
+      "0.5": {
+        "net": -62,
+        "gained": 148,
+        "lost": 210,
+        "delta_pp": -6.05469,
+        "ci95_pp": [
+          -9.5703,
+          -2.5391
+        ]
+      }
+    },
+    "screen_D_minus_on_42": {
+      "all": {
+        "net": 89,
+        "gained": 442,
+        "lost": 353,
+        "delta_pp": 2.89714,
+        "ci95_pp": [
+          0.9766,
+          4.8177
+        ]
+      },
+      "rolling": {
+        "net": 90,
+        "gained": 321,
+        "lost": 231,
+        "delta_pp": 4.39453,
+        "ci95_pp": [
+          1.9531,
+          6.8359
+        ]
+      },
+      "0.0": {
+        "net": -1,
+        "gained": 121,
+        "lost": 122,
+        "delta_pp": -0.09766,
+        "ci95_pp": [
+          -3.2227,
+          3.125
+        ]
+      },
+      "0.3": {
+        "net": 37,
+        "gained": 128,
+        "lost": 91,
+        "delta_pp": 3.61328,
+        "ci95_pp": [
+          0.7812,
+          6.3477
+        ]
+      },
+      "0.5": {
+        "net": 53,
+        "gained": 193,
+        "lost": 140,
+        "delta_pp": 5.17578,
+        "ci95_pp": [
+          1.4648,
+          8.8867
+        ]
+      }
+    },
+    "screen_D_minus_matched_42": {
+      "all": {
+        "net": 64,
+        "gained": 456,
+        "lost": 392,
+        "delta_pp": 2.08333,
+        "ci95_pp": [
+          0.1628,
+          4.0373
+        ]
+      },
+      "rolling": {
+        "net": 28,
+        "gained": 296,
+        "lost": 268,
+        "delta_pp": 1.36719,
+        "ci95_pp": [
+          -0.8301,
+          3.6133
+        ]
+      },
+      "0.0": {
+        "net": 36,
+        "gained": 160,
+        "lost": 124,
+        "delta_pp": 3.51562,
+        "ci95_pp": [
+          0.0,
+          6.9336
+        ]
+      },
+      "0.3": {
+        "net": 60,
+        "gained": 161,
+        "lost": 101,
+        "delta_pp": 5.85938,
+        "ci95_pp": [
+          2.7344,
+          8.9844
+        ]
+      },
+      "0.5": {
+        "net": -32,
+        "gained": 135,
+        "lost": 167,
+        "delta_pp": -3.125,
+        "ci95_pp": [
+          -6.3477,
+          0.0977
+        ]
+      }
+    },
+    "screen_D_minus_off_123": {
+      "all": {
+        "net": -41,
+        "gained": 410,
+        "lost": 451,
+        "delta_pp": -1.33464,
+        "ci95_pp": [
+          -3.1576,
+          0.4883
+        ]
+      },
+      "rolling": {
+        "net": -96,
+        "gained": 246,
+        "lost": 342,
+        "delta_pp": -4.6875,
+        "ci95_pp": [
+          -6.9336,
+          -2.5391
+        ]
+      },
+      "0.0": {
+        "net": 55,
+        "gained": 164,
+        "lost": 109,
+        "delta_pp": 5.37109,
+        "ci95_pp": [
+          1.9531,
+          8.5938
+        ]
+      },
+      "0.3": {
+        "net": -39,
+        "gained": 113,
+        "lost": 152,
+        "delta_pp": -3.80859,
+        "ci95_pp": [
+          -7.0312,
+          -0.5859
+        ]
+      },
+      "0.5": {
+        "net": -57,
+        "gained": 133,
+        "lost": 190,
+        "delta_pp": -5.56641,
+        "ci95_pp": [
+          -8.7891,
+          -2.1484
+        ]
+      }
+    },
+    "screen_D_minus_on_123": {
+      "all": {
+        "net": 57,
+        "gained": 474,
+        "lost": 417,
+        "delta_pp": 1.85547,
+        "ci95_pp": [
+          -0.0651,
+          3.7435
+        ]
+      },
+      "rolling": {
+        "net": 22,
+        "gained": 329,
+        "lost": 307,
+        "delta_pp": 1.07422,
+        "ci95_pp": [
+          -1.3184,
+          3.418
+        ]
+      },
+      "0.0": {
+        "net": 35,
+        "gained": 145,
+        "lost": 110,
+        "delta_pp": 3.41797,
+        "ci95_pp": [
+          0.293,
+          6.543
+        ]
+      },
+      "0.3": {
+        "net": 2,
+        "gained": 141,
+        "lost": 139,
+        "delta_pp": 0.19531,
+        "ci95_pp": [
+          -2.9297,
+          3.2227
+        ]
+      },
+      "0.5": {
+        "net": 20,
+        "gained": 188,
+        "lost": 168,
+        "delta_pp": 1.95312,
+        "ci95_pp": [
+          -1.5625,
+          5.5664
+        ]
+      }
+    },
+    "screen_D_minus_off_2027": {
+      "all": {
+        "net": -250,
+        "gained": 340,
+        "lost": 590,
+        "delta_pp": -8.13802,
+        "ci95_pp": [
+          -10.2539,
+          -6.0547
+        ]
+      },
+      "rolling": {
+        "net": -268,
+        "gained": 200,
+        "lost": 468,
+        "delta_pp": -13.08594,
+        "ci95_pp": [
+          -15.8203,
+          -10.4004
+        ]
+      },
+      "0.0": {
+        "net": 18,
+        "gained": 140,
+        "lost": 122,
+        "delta_pp": 1.75781,
+        "ci95_pp": [
+          -1.2695,
+          4.8828
+        ]
+      },
+      "0.3": {
+        "net": -124,
+        "gained": 108,
+        "lost": 232,
+        "delta_pp": -12.10938,
+        "ci95_pp": [
+          -15.625,
+          -8.5938
+        ]
+      },
+      "0.5": {
+        "net": -144,
+        "gained": 92,
+        "lost": 236,
+        "delta_pp": -14.0625,
+        "ci95_pp": [
+          -17.6758,
+          -10.6421
+        ]
+      }
+    },
+    "screen_D_minus_on_2027": {
+      "all": {
+        "net": 87,
+        "gained": 575,
+        "lost": 488,
+        "delta_pp": 2.83203,
+        "ci95_pp": [
+          0.8138,
+          4.9154
+        ]
+      },
+      "rolling": {
+        "net": -58,
+        "gained": 338,
+        "lost": 396,
+        "delta_pp": -2.83203,
+        "ci95_pp": [
+          -5.5664,
+          -0.1465
+        ]
+      },
+      "0.0": {
+        "net": 145,
+        "gained": 237,
+        "lost": 92,
+        "delta_pp": 14.16016,
+        "ci95_pp": [
+          11.0352,
+          17.3828
+        ]
+      },
+      "0.3": {
+        "net": -1,
+        "gained": 189,
+        "lost": 190,
+        "delta_pp": -0.09766,
+        "ci95_pp": [
+          -3.811,
+          3.6133
+        ]
+      },
+      "0.5": {
+        "net": -57,
+        "gained": 149,
+        "lost": 206,
+        "delta_pp": -5.56641,
+        "ci95_pp": [
+          -8.9844,
+          -2.1484
+        ]
+      }
+    },
+    "screen_D_minus_matched_2027": {
+      "all": {
+        "net": -130,
+        "gained": 386,
+        "lost": 516,
+        "delta_pp": -4.23177,
+        "ci95_pp": [
+          -6.1849,
+          -2.2127
+        ]
+      },
+      "rolling": {
+        "net": -155,
+        "gained": 252,
+        "lost": 407,
+        "delta_pp": -7.56836,
+        "ci95_pp": [
+          -10.1074,
+          -4.9805
+        ]
+      },
+      "0.0": {
+        "net": 25,
+        "gained": 134,
+        "lost": 109,
+        "delta_pp": 2.44141,
+        "ci95_pp": [
+          -0.293,
+          5.1758
+        ]
+      },
+      "0.3": {
+        "net": -106,
+        "gained": 109,
+        "lost": 215,
+        "delta_pp": -10.35156,
+        "ci95_pp": [
+          -14.0625,
+          -6.6406
+        ]
+      },
+      "0.5": {
+        "net": -49,
+        "gained": 143,
+        "lost": 192,
+        "delta_pp": -4.78516,
+        "ci95_pp": [
+          -8.2031,
+          -1.3672
+        ]
+      }
+    },
+    "screen_D_minus_off_31415": {
+      "all": {
+        "net": -222,
+        "gained": 341,
+        "lost": 563,
+        "delta_pp": -7.22656,
+        "ci95_pp": [
+          -9.1471,
+          -5.306
+        ]
+      },
+      "rolling": {
+        "net": -239,
+        "gained": 195,
+        "lost": 434,
+        "delta_pp": -11.66992,
+        "ci95_pp": [
+          -14.1113,
+          -9.2285
+        ]
+      },
+      "0.0": {
+        "net": 17,
+        "gained": 146,
+        "lost": 129,
+        "delta_pp": 1.66016,
+        "ci95_pp": [
+          -1.6602,
+          4.9805
+        ]
+      },
+      "0.3": {
+        "net": -63,
+        "gained": 105,
+        "lost": 168,
+        "delta_pp": -6.15234,
+        "ci95_pp": [
+          -9.2773,
+          -3.0273
+        ]
+      },
+      "0.5": {
+        "net": -176,
+        "gained": 90,
+        "lost": 266,
+        "delta_pp": -17.1875,
+        "ci95_pp": [
+          -20.7031,
+          -13.6719
+        ]
+      }
+    }
+  },
+  "excluded_first_1024": {
+    "off2027": {
+      "trials": 21504,
+      "goals": 18219,
+      "goal_pct": 84.72377,
+      "falls": 101,
+      "kicks": 21504,
+      "mean_kick_s": 2.538843
+    },
+    "D42": {
+      "trials": 21504,
+      "goals": 16993,
+      "goal_pct": 79.02251,
+      "falls": 138,
+      "kicks": 21502,
+      "mean_kick_s": 2.558468
+    }
+  },
+  "screen_overlap_changed": 519,
+  "export_test": {
+    "export": {
+      "trials": 1024,
+      "goals": 817,
+      "goal_pct": 79.78516,
+      "falls": 5,
+      "kicks": 1024,
+      "mean_kick_s": 2.563098
+    },
+    "full": {
+      "trials": 1024,
+      "goals": 816,
+      "goal_pct": 79.6875,
+      "falls": 7,
+      "kicks": 1024,
+      "mean_kick_s": 2.529881
+    },
+    "changed": 97
+  },
+  "trials_sha256": "ffe365cc5c0f1fd23b2b69c935946d3f56ff6dcc6754adf1b921da58f4541153"
+}
